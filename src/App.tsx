@@ -38,42 +38,46 @@ const restaurant = {
 };
 
 const photos = {
-  hero: 'https://images.pexels.com/photos/32825907/pexels-photo-32825907.jpeg?auto=compress&cs=tinysrgb&h=1200&w=1800',
-  biryani: 'https://images.pexels.com/photos/9609860/pexels-photo-9609860.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
-  copperBiryani: 'https://images.pexels.com/photos/6686367/pexels-photo-6686367.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
-  lamb: 'https://images.pexels.com/photos/32986475/pexels-photo-32986475.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
+  hero: 'https://images.pexels.com/photos/28674660/pexels-photo-28674660.jpeg?auto=compress&cs=tinysrgb&h=1200&w=1800',
+  biryani: 'https://images.pexels.com/photos/9609840/pexels-photo-9609840.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
+  muttonBiryani: 'https://images.pexels.com/photos/32986475/pexels-photo-32986475.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
+  chickenStarter: 'https://images.pexels.com/photos/29631422/pexels-photo-29631422.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
   spinach: 'https://images.pexels.com/photos/29684980/pexels-photo-29684980.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
-  curry: 'https://images.pexels.com/photos/28674565/pexels-photo-28674565.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
-  platter: 'https://images.pexels.com/photos/5127333/pexels-photo-5127333.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
+  andhraMeals: 'https://images.pexels.com/photos/11638817/pexels-photo-11638817.jpeg?auto=compress&cs=tinysrgb&h=900&w=1200',
+  chickenCurry: 'https://images.pexels.com/photos/29684987/pexels-photo-29684987.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
+  muttonCurry: 'https://images.pexels.com/photos/29684989/pexels-photo-29684989.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
+  fish: 'https://images.pexels.com/photos/21926675/pexels-photo-21926675.jpeg?auto=compress&cs=tinysrgb&h=900&w=1200',
   apricot: 'https://images.pexels.com/photos/772512/pexels-photo-772512.png?auto=compress&cs=tinysrgb&h=900&w=900',
-  dessert: 'https://images.pexels.com/photos/38883078/pexels-photo-38883078.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
+  dessert: 'https://images.pexels.com/photos/29699512/pexels-photo-29699512.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
+  beverage: 'https://images.pexels.com/photos/10839495/pexels-photo-10839495.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
   interiors: 'https://images.pexels.com/photos/13869876/pexels-photo-13869876.jpeg?auto=compress&cs=tinysrgb&h=1100&w=1600',
   ambience: 'https://images.pexels.com/photos/37968303/pexels-photo-37968303.jpeg?auto=compress&cs=tinysrgb&h=1100&w=1600',
   table: 'https://images.pexels.com/photos/36028724/pexels-photo-36028724.jpeg?auto=compress&cs=tinysrgb&h=1100&w=1600',
 };
 
 const menuItems = [
-  { name: 'Shahjahan Chicken Biryani', category: 'Biryani', description: 'Fragrant basmati rice, tender chicken and a slow-cooked blend of Andhra spices.', image: photos.biryani, confirmed: true },
-  { name: 'Mutton Nalli Gosht Biryani', category: 'Biryani', description: 'A rich, comforting biryani layered with succulent nalli and aromatic rice.', image: photos.lamb, confirmed: true },
-  { name: 'Spiced Chicken 65', category: 'Starters', description: 'Crisp, spiced chicken bites with a gentle Andhra-style kick.', image: photos.copperBiryani, sample: true },
-  { name: 'Andhra Vegetable Curry', category: 'Vegetarian', description: 'Seasonal vegetables simmered with toasted spices and fresh herbs.', image: photos.spinach, sample: true },
-  { name: 'Green Leaf Fry', category: 'Vegetarian', description: 'A vibrant leafy preparation inspired by the everyday flavours of Andhra kitchens.', image: photos.curry, sample: true },
-  { name: 'Country Chicken Curry', category: 'Non-Vegetarian', description: 'Slow-cooked chicken in a fragrant, deeply seasoned house-style gravy.', image: photos.platter, sample: true },
-  { name: 'Gongura Mutton', category: 'Main Course', description: 'A bold combination of tender mutton and the bright tang of gongura.', image: photos.curry, sample: true },
-  { name: 'Apricot Delight', category: 'Desserts', description: 'A delicate fruit-forward dessert to finish the meal on a sweet note.', image: photos.apricot, confirmed: true },
-  { name: 'Filter Coffee', category: 'Beverages', description: 'A warm, aromatic South Indian classic for the final pour.', image: photos.dessert, sample: true },
+  { name: 'Shahjahan Chicken Biryani', category: 'Biryani', description: 'Long-grain basmati rice, tender chicken and a slow-cooked blend of Andhra spices.', image: photos.biryani, confirmed: true },
+  { name: 'Mutton Nalli Gosht Biryani', category: 'Biryani', description: 'A rich biryani layered with bone-in nalli, masala and aromatic rice.', image: photos.muttonBiryani, confirmed: true },
+  { name: 'Spiced Chicken 65', category: 'Starters', description: 'Crisp, spiced chicken bites with a gentle Andhra-style kick.', image: photos.chickenStarter, sample: true },
+  { name: 'Andhra Vegetarian Meals', category: 'Vegetarian', description: 'Rice, curries and accompaniments inspired by a traditional South Indian thali.', image: photos.andhraMeals, sample: true },
+  { name: 'Spinach Delight', category: 'Vegetarian', description: 'A vibrant spinach preparation with toasted spices and fresh herbs.', image: photos.spinach, confirmed: true },
+  { name: 'Crispy Fish', category: 'Starters', description: 'Golden-brown fried fish with a bright, spiced finish.', image: photos.fish, sample: true },
+  { name: 'Country Chicken Curry', category: 'Non-Vegetarian', description: 'Chicken pieces simmered in a fragrant, deeply seasoned gravy.', image: photos.chickenCurry, sample: true },
+  { name: 'Mutton Curry', category: 'Main Course', description: 'Bone-in mutton pieces in a rich Indian masala gravy.', image: photos.muttonCurry, sample: true },
+  { name: 'Apricot Delight', category: 'Desserts', description: 'A delicate apricot-led dessert to finish the meal on a sweet note.', image: photos.apricot, confirmed: true },
+  { name: 'Fresh Lime Cooler', category: 'Beverages', description: 'A refreshing citrus drink served bright and chilled.', image: photos.beverage, sample: true },
 ];
 
 const categories = ['All', 'Biryani', 'Starters', 'Vegetarian', 'Non-Vegetarian', 'Main Course', 'Desserts', 'Beverages'];
 
 const galleryItems = [
-  { image: photos.hero, label: 'Chicken biryani', size: 'large' },
+  { image: photos.hero, label: 'Chicken dum biryani', size: 'large' },
   { image: photos.interiors, label: 'Warm dining ambience', size: 'tall' },
-  { image: photos.lamb, label: 'Mutton biryani', size: 'standard' },
-  { image: photos.spinach, label: 'Vegetarian flavours', size: 'standard' },
-  { image: photos.curry, label: 'Traditional curry', size: 'wide' },
+  { image: photos.muttonBiryani, label: 'Mutton nalli biryani', size: 'standard' },
+  { image: photos.spinach, label: 'Spinach delight', size: 'standard' },
+  { image: photos.chickenCurry, label: 'Traditional chicken curry', size: 'wide' },
   { image: photos.apricot, label: 'Apricot delight', size: 'standard' },
-  { image: photos.platter, label: 'Andhra food platter', size: 'standard' },
+  { image: photos.andhraMeals, label: 'Andhra vegetarian meals', size: 'standard' },
   { image: photos.ambience, label: 'An evening at the table', size: 'wide' },
 ];
 
@@ -222,7 +226,7 @@ function HeroSection({ onExplore, onReserve }: { onExplore: () => void; onReserv
         </div>
         <div className="hero-visual fade-in">
           <div className="hero-image-wrap">
-            <img src={photos.hero} alt="Aromatic biryani served in a traditional copper bowl" />
+            <img src={photos.hero} alt="Chicken dum biryani with long-grain rice and visible chicken pieces" />
             <div className="hero-image-tint" />
           </div>
           <div className="hero-badge"><span>THE</span><strong>HOUSE</strong><small>OF FLAVOUR</small></div>
@@ -265,7 +269,7 @@ function AboutSection({ onExplore }: { onExplore: () => void }) {
       <div className="container about-grid">
         <div className="about-visual">
           <div className="about-image-main"><img src={photos.interiors} alt="Warm, welcoming dining interior" loading="lazy" /></div>
-          <div className="about-image-detail"><img src={photos.platter} alt="A spread of Indian dishes on a table" loading="lazy" /></div>
+          <div className="about-image-detail"><img src={photos.andhraMeals} alt="Traditional Indian vegetarian meal with rice and curries" loading="lazy" /></div>
           <div className="about-stamp"><span>Telugu</span><strong>రుచులు</strong><small>Since every meal matters</small></div>
         </div>
         <div className="about-copy">
@@ -284,7 +288,7 @@ function AboutSection({ onExplore }: { onExplore: () => void }) {
 function SignatureDishes({ onExplore }: { onExplore: () => void }) {
   const dishes = [
     { title: 'Shahjahan Chicken Biryani', note: 'Aromatic · Tender · Regal', image: photos.biryani },
-    { title: 'Mutton Nalli Gosht Biryani', note: 'Rich · Slow-cooked · Comforting', image: photos.lamb },
+    { title: 'Mutton Nalli Gosht Biryani', note: 'Rich · Bone-in · Slow-cooked', image: photos.muttonBiryani },
     { title: 'Spinach Delight', note: 'Fresh · Vibrant · Wholesome', image: photos.spinach },
     { title: 'Apricot Delight', note: 'Silken · Fruity · Delicate', image: photos.apricot },
   ];
