@@ -39,17 +39,17 @@ const restaurant = {
 
 const photos = {
   hero: 'https://images.pexels.com/photos/28674660/pexels-photo-28674660.jpeg?auto=compress&cs=tinysrgb&h=1200&w=1800',
-  biryani: 'https://images.pexels.com/photos/9609840/pexels-photo-9609840.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
-  muttonBiryani: 'https://images.pexels.com/photos/32986475/pexels-photo-32986475.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
-  chickenStarter: 'https://images.pexels.com/photos/29631422/pexels-photo-29631422.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
-  spinach: 'https://images.pexels.com/photos/29684980/pexels-photo-29684980.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
-  andhraMeals: 'https://images.pexels.com/photos/11638817/pexels-photo-11638817.jpeg?auto=compress&cs=tinysrgb&h=900&w=1200',
-  chickenCurry: 'https://images.pexels.com/photos/29684987/pexels-photo-29684987.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
-  muttonCurry: 'https://images.pexels.com/photos/29684989/pexels-photo-29684989.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
-  fish: 'https://images.pexels.com/photos/21926675/pexels-photo-21926675.jpeg?auto=compress&cs=tinysrgb&h=900&w=1200',
-  apricot: 'https://images.pexels.com/photos/772512/pexels-photo-772512.png?auto=compress&cs=tinysrgb&h=900&w=900',
-  dessert: 'https://images.pexels.com/photos/29699512/pexels-photo-29699512.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
-  beverage: 'https://images.pexels.com/photos/10839495/pexels-photo-10839495.jpeg?auto=compress&cs=tinysrgb&h=900&w=900',
+  biryani: 'https://images.pexels.com/photos/34159106/pexels-photo-34159106.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
+  muttonBiryani: 'https://images.pexels.com/photos/16229982/pexels-photo-16229982.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
+  chickenStarter: 'https://images.pexels.com/photos/12737811/pexels-photo-12737811.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
+  spinach: 'https://images.pexels.com/photos/5031947/pexels-photo-5031947.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
+  andhraMeals: 'https://images.pexels.com/photos/32797056/pexels-photo-32797056.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1200',
+  chickenCurry: 'https://images.pexels.com/photos/29684985/pexels-photo-29684985.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
+  muttonCurry: 'https://images.pexels.com/photos/29684989/pexels-photo-29684989.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
+  fish: 'https://images.pexels.com/photos/37316378/pexels-photo-37316378.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1200',
+  apricot: 'https://images.pexels.com/photos/5310395/pexels-photo-5310395.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
+  dessert: 'https://images.pexels.com/photos/29699512/pexels-photo-29699512.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
+  beverage: 'https://images.pexels.com/photos/16970621/pexels-photo-16970621.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
   interiors: 'https://images.pexels.com/photos/13869876/pexels-photo-13869876.jpeg?auto=compress&cs=tinysrgb&h=1100&w=1600',
   ambience: 'https://images.pexels.com/photos/37968303/pexels-photo-37968303.jpeg?auto=compress&cs=tinysrgb&h=1100&w=1600',
   table: 'https://images.pexels.com/photos/36028724/pexels-photo-36028724.jpeg?auto=compress&cs=tinysrgb&h=1100&w=1600',
@@ -210,27 +210,24 @@ function HeroSection({ onExplore, onReserve }: { onExplore: () => void; onReserv
   return (
     <section className="hero-section" id="home">
       <div className="hero-ornament hero-ornament-one" />
-      <div className="hero-ornament hero-ornament-two" />
       <div className="container hero-grid">
         <div className="hero-copy fade-up">
-          <div className="eyebrow"><span className="eyebrow-line" /> TELUGU HOUSE <span className="eyebrow-dot" /></div>
-          <div className="hero-telugu">తెలుగు హౌస్</div>
-          <h1>Experience the<br /><em>Authentic Taste</em><br />of Andhra</h1>
-          <p className="hero-lede">Tradition on Every Plate. <span>Happiness in Every Bite.</span></p>
+          <div className="eyebrow"><span className="eyebrow-line" /> WELCOME TO <span className="eyebrow-dot" /></div>
+          <h1>Telugu<br /><em>House</em></h1>
+          <div className="hero-divider" aria-hidden="true"><span className="hero-divider-line" /><Leaf size={16} strokeWidth={1.4} /><span className="hero-divider-line" /></div>
+          <p className="hero-lede">Andhra-inspired kitchen</p>
           <p className="hero-telugu-line">తెలుగు రుచులు <span>•</span> మన సంప్రదాయం</p>
           <div className="hero-actions">
             <button className="button button-primary" onClick={onExplore}>Explore Our Menu <ArrowRight size={16} /></button>
             <button className="text-button" onClick={onReserve}>Reserve Your Table <span className="text-button-arrow">↗</span></button>
           </div>
-          <div className="hero-footnote"><span className="hero-footnote-mark">✦</span> Andhra-inspired cuisine <span className="hero-footnote-separator" /> Kanuru, Vijayawada</div>
+          <div className="hero-footnote"><span className="hero-footnote-mark">✦</span> Kanuru, Vijayawada <span className="hero-footnote-separator" /> Dine-in · Takeaway · Delivery</div>
         </div>
-        <div className="hero-visual fade-in">
-          <div className="hero-image-wrap">
-            <img src={photos.hero} alt="Chicken dum biryani with long-grain rice and visible chicken pieces" />
-            <div className="hero-image-tint" />
-          </div>
-          <div className="hero-badge"><span>THE</span><strong>HOUSE</strong><small>OF FLAVOUR</small></div>
-          <div className="hero-caption"><span className="hero-caption-line" /> <span>Slow cooked<br />with soul</span></div>
+      </div>
+      <div className="hero-visual fade-in">
+        <div className="hero-image-wrap">
+          <img src="/meals-hero.png" alt="Traditional Andhra vegetarian meals thali served on a banana leaf" />
+          <div className="hero-image-tint" />
         </div>
       </div>
       <button className="scroll-cue" onClick={() => document.getElementById('highlights')?.scrollIntoView({ behavior: 'smooth' })} aria-label="Scroll to highlights"><span>Scroll to discover</span><ArrowDown size={17} /></button>
@@ -297,7 +294,7 @@ function SignatureDishes({ onExplore }: { onExplore: () => void }) {
       <div className="container">
         <div className="signature-topline"><SectionHeading eyebrow="From Our Kitchen" title="Flavours Worth Celebrating" description="Discover some of the popular favourites at Telugu House." /><button className="text-button desktop-only" onClick={onExplore}>View full menu <ChevronRight size={16} /></button></div>
         <div className="dish-grid">
-          {dishes.map((dish, index) => <article className={`dish-card dish-card-${index + 1}`} key={dish.title}><div className="dish-image"><img src={dish.image} alt={`${dish.title} food photography`} loading="lazy" /><span className="dish-number">0{index + 1}</span></div><div className="dish-card-copy"><p>{dish.note}</p><h3>{dish.title}</h3><span className="dish-arrow"><ArrowRight size={17} /></span></div></article>)}
+          {dishes.map((dish, index) => <article className={`dish-card ${index === 0 ? 'dish-card-feature' : 'dish-card-row'}`} key={dish.title}><div className="dish-image"><img src={dish.image} alt={`${dish.title} food photography`} loading="lazy" /><span className="dish-number">0{index + 1}</span></div><div className="dish-card-copy"><p>{dish.note}</p><h3>{dish.title}</h3><span className="dish-arrow"><ArrowRight size={18} /></span></div></article>)}
         </div>
         <div className="mobile-only center-button"><button className="text-button" onClick={onExplore}>View full menu <ChevronRight size={16} /></button></div>
         <p className="photo-disclaimer">Food photography shown for presentation purposes.</p>
