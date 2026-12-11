@@ -1,0 +1,28 @@
+﻿/* Telugu House in-page motion */
+:root { --ease-out: cubic-bezier(.16, 1, .3, 1); }
+
+html.rv-on .rv:not(.rv-in) { opacity: 0; }
+
+@keyframes rv-rise {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes rv-head {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); clip-path: inset(0 0 100% 0); filter: blur(6px); }
+  to   { opacity: 1; transform: none; clip-path: inset(-20% -10% -20% -10%); filter: blur(0); }
+}
+@keyframes rv-wipe {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+html.rv-on .rv-in { animation: rv-rise 1s var(--ease-out) var(--d, 0ms) backwards; }
+html.rv-on .rv-in.rv-h { animation-name: rv-head; animation-duration: 1.15s; }
+html.rv-on .rv-in.rv-w { animation-name: rv-wipe; animation-duration: 1.3s; }
+
+::selection { background: #f26a0f; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.rv-on .rv:not(.rv-in) { opacity: 1; }
+  html.rv-on .rv-in { animation: none; }
+}

@@ -1,0 +1,235 @@
+﻿.menu-top { padding: 150px 0 72px; }
+
+/* cream category bar */
+.menu-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #f6ebd9;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 56px;
+}
+.menu-bar button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 20px 24px;
+  border: 0;
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  background: transparent;
+  color: #2a1f14;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.menu-bar button:last-child { border-right: 0; }
+.menu-bar button strong { font-size: 16px; }
+.menu-bar button span { font-size: 14px; opacity: 0.7; }
+.menu-bar button:hover { background: rgba(255, 106, 0, 0.12); }
+.menu-bar button.active { background: #ff6a00; color: #fff; }
+.menu-bar button.active span { opacity: 0.9; }
+
+/* image + dish list */
+.menu-top .menu-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+.menu-top .menu-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.menu-top .menu-list { columns: 2; column-gap: 32px; }
+.menu-top .menu-list li { break-inside: avoid; }
+
+@media (max-width: 900px) {
+  .menu-top { padding-top: 120px; }
+  .menu-bar { grid-template-columns: 1fr 1fr; margin-bottom: 36px; }
+  .menu-bar button { border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+  .menu-top .menu-panel { grid-template-columns: 1fr; gap: 28px; }
+  .menu-top .menu-list { columns: 1; }
+}
+
+/* full menu on the home page */
+.home-menu { scroll-margin-top: 100px; }
+.home-menu .menu-top { padding: 80px 0 72px; }
+
+/* compact layout so the whole menu fits on one screen */
+.menu-top { padding: 28px 0 40px; }
+.home-menu .menu-top { padding: 40px 0 40px; }
+
+.menu-top .menu-bar { margin-bottom: 28px; }
+.menu-top .menu-bar button { padding: 14px 22px; gap: 2px; }
+.menu-top .menu-bar button strong { font-size: 15px; }
+.menu-top .menu-bar button span { font-size: 13px; }
+
+.menu-top .menu-panel {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 40px;
+  align-items: center;
+}
+.menu-top .menu-art img {
+  height: clamp(300px, 52vh, 460px);
+  max-height: none;
+  width: 100%;
+  object-fit: cover;
+}
+
+.menu-top .menu-title { font-size: clamp(28px, 3vw, 40px); margin: 6px 0 8px; }
+.menu-top .menu-blurb { font-size: 15px; line-height: 1.55; margin: 0 0 14px; }
+.menu-top .menu-list { columns: 2; column-gap: 28px; margin: 0 0 12px; }
+.menu-top .menu-list li { font-size: 17px; padding: 9px 0; line-height: 1.25; }
+.menu-top .menu-note { font-size: 13px; margin: 0 0 14px; }
+.menu-top .actions .btn { padding: 12px 22px; }
+
+@media (max-width: 900px) {
+  .menu-top .menu-art img { height: auto; aspect-ratio: 4 / 3; }
+  .menu-top .menu-list { columns: 1; }
+}
+
+/* menu fills exactly one screen: nothing else visible */
+:root { --hdr: 105px; }
+
+.menu-top,
+.home-menu .menu-top {
+  min-height: calc(100vh - var(--hdr));
+  min-height: calc(100svh - var(--hdr));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 24px 0;
+}
+.home-menu { scroll-margin-top: var(--hdr); }
+
+.menu-top .menu-art img {
+  height: clamp(240px, calc(100svh - 340px), 480px);
+}
+
+@media (max-width: 900px) {
+  .menu-top,
+  .home-menu .menu-top { min-height: 0; display: block; padding: 24px 0 40px; }
+}
+
+/* restore centered container and side margins */
+/* section slightly taller than the window so the next section never peeks in */
+:root { --hdr: 96px; }
+
+/* menu uses the normal .wrap container (same width as About); centering via padding */
+.menu-top,
+.home-menu .menu-top {
+  display: block;
+  min-height: calc(100svh - var(--hdr));
+  box-sizing: border-box;
+  padding-top: clamp(24px, calc((100svh - var(--hdr) - 620px) / 2), 120px);
+  padding-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .menu-top,
+  .home-menu .menu-top { min-height: 0; padding: 24px 0 40px; }
+}
+
+/* menu bar: orange to logo-gold gradient */
+.menu-top {
+  --bar-orange: #ff6a00;
+  --bar-gold:   #f3b34c;   /* logo gold: change this to tune the match */
+  --bar-ink:    #2a1a0a;
+}
+.menu-top .menu-bar {
+  background: linear-gradient(90deg, var(--bar-orange) 0%, #fb8a1f 35%, var(--bar-gold) 100%);
+  box-shadow: 0 8px 24px rgba(255, 106, 0, 0.18);
+}
+.menu-top .menu-bar button {
+  color: var(--bar-ink);
+  border-right: 1px solid rgba(42, 26, 10, 0.18);
+}
+.menu-top .menu-bar button span { color: var(--bar-ink); opacity: 0.75; }
+.menu-top .menu-bar button:hover { background: rgba(255, 255, 255, 0.22); }
+.menu-top .menu-bar button.active {
+  background: #17120b;
+  color: #fff;
+}
+.menu-top .menu-bar button.active span { color: var(--bar-gold); opacity: 1; }
+
+/* menu bar: logo cream background, selected = orange */
+.menu-top {
+  --logo-cream: #fdf3d3;   /* cream inside the logo coin */
+  --logo-brown: #5a3a1a;   /* "Telugu House" text colour in the logo */
+  --brand-orange: #ff6a00;
+}
+.menu-top .menu-bar {
+  background: var(--logo-cream);
+  box-shadow: none;
+}
+.menu-top .menu-bar button {
+  background: transparent;
+  color: var(--logo-brown);
+  border-right: 1px solid rgba(90, 58, 26, 0.18);
+}
+.menu-top .menu-bar button span { color: var(--logo-brown); opacity: 0.7; }
+.menu-top .menu-bar button:hover { background: rgba(255, 106, 0, 0.12); }
+.menu-top .menu-bar button.active {
+  background: var(--brand-orange);
+  color: #fff;
+}
+.menu-top .menu-bar button.active span { color: #fff; opacity: 0.95; }
+
+/* menu bar: about 30% smaller */
+.menu-top .menu-bar { margin-bottom: 20px; border-radius: 8px; }
+.menu-top .menu-bar button {
+  padding: 14px 18px;
+  gap: 2px;
+  line-height: 1.35;
+}
+.menu-top .menu-bar button strong { font-size: 14px; line-height: 1.35; }
+.menu-top .menu-bar button span   { font-size: 12px; line-height: 1.35; }
+
+/* give the freed space to the photo */
+.menu-top .menu-art img {
+  height: clamp(240px, calc(100svh - 310px), 500px);
+}
+
+@media (max-width: 900px) {
+  .menu-top .menu-bar button { padding: 12px 14px; }
+}
+
+/* menu bar: 30% narrower, centered */
+.menu-top .menu-bar {
+  width: 70%;
+  min-width: min(100%, 780px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 900px) {
+  .menu-top .menu-bar { width: 100%; min-width: 0; }
+}
+
+/* menu bar: shorter */
+.menu-top .menu-bar button {
+  padding: 8px 16px;
+  gap: 0;
+  line-height: 1.25;
+}
+.menu-top .menu-bar button strong { font-size: 13px; line-height: 1.25; }
+.menu-top .menu-bar button span   { font-size: 11px; line-height: 1.25; }
+.menu-top .menu-bar { margin-bottom: 16px; }
+
+/* the freed space goes to the photo */
+.menu-top .menu-art img {
+  height: clamp(240px, calc(100svh - 295px), 510px);
+}
+
+/* menu bar: 20% taller */
+.menu-top .menu-bar button { padding: 12.5px 16px; }
+
+.menu-top .menu-art img {
+  height: clamp(240px, calc(100svh - 304px), 500px);
+}

@@ -1,0 +1,198 @@
+.mg {
+  --mg-cap: 64px;
+  position: relative;
+  width: 100%;
+  border: 1px solid #ff6a00;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0b0b;
+}
+.mg-many { --mg-cap: 96px; }
+
+.mg-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.mg-track::-webkit-scrollbar { display: none; }
+.mg-track:focus-visible { outline: 2px solid #fdf0c8; outline-offset: -4px; }
+
+.mg-slide {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.mg-stage {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #0b0b0b;
+}
+.mg-stage::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background: var(--mg-bg) center / cover no-repeat;
+  filter: blur(26px) brightness(0.5) saturate(1.1);
+}
+.mg-stage img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.mg-cap {
+  height: var(--mg-cap);
+  box-sizing: border-box;
+  padding: 18px 28px 0;
+  background: #0b0b0b;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.mg-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.mg-dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #6b6b6b;
+  cursor: pointer;
+}
+.mg-dot.on { background: #ff6a00; }
+.mg-dot:focus-visible { outline: 2px solid #fdf0c8; outline-offset: 2px; }
+
+.mg-btn {
+  position: absolute;
+  top: calc((100% - var(--mg-cap)) / 2);
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ff6a00;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  transition: background 0.15s, opacity 0.15s;
+}
+.mg-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mg-btn:hover:not(:disabled) { background: #ff8222; }
+.mg-btn:focus-visible { outline: 3px solid #fdf0c8; outline-offset: 2px; }
+.mg-btn:disabled { opacity: 0.3; cursor: default; }
+.mg-prev { left: 12px; }
+.mg-next { right: 12px; }
+
+@media (max-width: 600px) {
+  .mg-btn { width: 38px; height: 38px; }
+  .mg-cap { font-size: 1.05rem; padding: 14px 18px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-track { scroll-behavior: auto; }
+}
+
+.menu-gallery { min-width: 0; }
+.menu-gallery .mg .mg-stage img { object-fit: contain !important; border-radius: 0; max-width: none; }
+/* tidy: shorter caption bar, tab bar matches content width */
+.mg { --mg-cap: 52px; }
+.mg-many { --mg-cap: 84px; }
+.mg-cap { padding: 14px 24px 0; font-size: 1.1rem; }
+
+.menu-bar { width: 100%; max-width: none; display: flex; }
+.menu-bar button { flex: 1; text-align: left; }
+
+/* more space between the tab bar and the content below */
+.menu-bar { margin-bottom: 48px !important; }
+
+/* contact page: orange outline on the map, like the photo cards */
+iframe[src*="google.com/maps"] {
+  border: 1px solid #ff6a00 !important;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+/* ===== contact section: fit on one screen, neat and aligned ===== */
+#contact.section { padding-top: 32px; padding-bottom: 32px; }
+#contact .two-col { align-items: stretch; gap: 40px; }
+
+#contact .info-list { display: flex; flex-direction: column; gap: 14px; }
+#contact h2 { font-size: clamp(2rem, 3.2vw, 2.6rem); line-height: 1.1; margin: 0 0 2px; }
+#contact .info { gap: 14px; margin: 0; }
+#contact .info p,
+#contact .info a { font-size: 1rem; line-height: 1.5; margin: 0; }
+
+#contact .chip-list { gap: 8px; margin: 2px 0; }
+#contact .chip-list li { padding: 7px 14px; font-size: 0.9rem; }
+#contact .actions { margin-top: 4px; }
+
+/* map: same orange outline as the photo cards, same height as the text column */
+#contact .map {
+  height: 100%;
+  min-height: 0;
+  border: 1px solid #ff6a00;
+  border-radius: 14px;
+  overflow: hidden;
+}
+#contact .map iframe {
+  height: 100%;
+  min-height: 0;
+  border: 0 !important;
+  border-radius: 0;
+}
+
+@media (max-width: 900px) {
+  #contact.section { padding-top: 24px; padding-bottom: 24px; }
+  #contact .map { height: 340px; }
+}
+
+/* map box 20% smaller, centered vertically, aligned to the right edge */
+#contact .map {
+  width: 80%;
+  height: 80%;
+  align-self: center;
+  margin-left: auto;
+}
+
+@media (max-width: 900px) {
+  #contact .map { width: 100%; height: 272px; margin-left: 0; }
+}
+
+/* ===== Featured dish caption: pure black background ===== */
+.menu-gallery .mg .mg-cap {
+  background-color: #000000 !important;
+}
+/* splash: show the full new logo, no cropping */
+.splash-logo {
+  object-fit: contain !important;
+  border-radius: 50%;
+  background: transparent;
+}

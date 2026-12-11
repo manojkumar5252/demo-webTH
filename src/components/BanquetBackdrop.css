@@ -1,0 +1,3 @@
+﻿.bb { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.bb-track { display: flex; height: 100%; transition: transform 1.1s ease-in-out; }
+.bb-slide { flex: 0 0 100%; height: 100%; background-size: cover; background-position: center; }

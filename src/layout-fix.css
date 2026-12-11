@@ -1,0 +1,39 @@
+/* Page fit only: header offset + gallery sized to the browser window */
+html { scroll-padding-top: var(--hh, 85px); }
+#menu, #banquets, #about, #gallery, #contact { scroll-margin-top: var(--hh, 85px); }
+
+/* Desktop: gallery grid fits the visible screen (190px = title + padding) */
+.gallery-grid.gallery-5 {
+  height: calc(100svh - var(--hh, 85px) - 190px) !important;
+  min-height: 380px !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  grid-auto-rows: minmax(0, 1fr) !important;
+}
+.gallery-grid.gallery-5 .gallery-item,
+.gallery-grid.gallery-5 .gallery-item.g1 {
+  aspect-ratio: auto !important;
+  min-height: 0 !important;
+}
+
+/* Mobile: natural height, square tiles */
+@media (max-width: 700px) {
+  .gallery-grid.gallery-5 {
+    height: auto !important;
+    min-height: 0 !important;
+    grid-template-rows: none !important;
+    grid-auto-rows: auto !important;
+  }
+  .gallery-grid.gallery-5 .gallery-item,
+  .gallery-grid.gallery-5 .gallery-item.g1 { aspect-ratio: 1 / 1 !important; }
+}
+
+/* About + Gallery sections fill the screen below the header */
+section.section:has(.wrap.about),
+section.section:has(.gallery-grid) {
+  min-height: calc(100svh - var(--hh, 85px));
+  box-sizing: border-box;
+}
+.wrap.about {
+  min-height: calc(100svh - var(--hh, 85px) - 160px);
+  align-items: center;
+}

@@ -1,140 +1,362 @@
-import { FormEvent, useEffect, useMemo, useState } from 'react';
+import useReveal from './useReveal';
+import AboutSection from './components/AboutSection';
+import PromoSlider from './components/PromoSlider';
+import BanquetBackdrop from './components/BanquetBackdrop';
+import MenuGallery from './components/MenuGallery';
+import './components/MenuGallery.css';
+import './components/MenuBar.css';
+import './components/GalleryLayout.css';
+import { FormEvent, useEffect, useState } from 'react';
 import {
-  ArrowDown,
-  ArrowRight,
-  CalendarDays,
-  Check,
-  ChevronRight,
-  Clock3,
-  ExternalLink,
-  Flame, Heart,
-  Image as ImageIcon,
-  Leaf,
-  MapPin,
-  Menu as MenuIcon,
-  Navigation,
-  Phone,
-  Quote,
-  Send,
-  Star,
-  Truck,
-  Users,
-  UtensilsCrossed,
-  X,
+  Accessibility, ArrowRight, CalendarCheck, Car, Clock3, Cookie, ExternalLink, Flame, Instagram,
+  Leaf, MapPin, Menu as MenuIcon, PartyPopper, Phone, Snowflake, Truck, Users, Utensils, X,
 } from 'lucide-react';
 
-const restaurant = {
-  name: 'Telugu House',
-  teluguName: 'తెలుగు హౌస్',
+const R = {
+  telugu: '\u0C24\u0C46\u0C32\u0C41\u0C17\u0C41 \u0C39\u0C4C\u0C38\u0C4D',
   phone: '+91 99514 73333',
-  phoneHref: 'tel:+919951473333',
-  address:
-    'Door No. 8, Kamayyatopu Centre, 4/1, MG Road, Near Megha Gas Station, Bhagyanagar Colony, Padmaja Nagar, Kanuru, Vijayawada, Andhra Pradesh 520007.',
-  directions:
-    'https://www.google.com/maps/search/?api=1&query=Telugu+House+Kanuru+Vijayawada',
-  mapsEmbed:
-    'https://www.google.com/maps?q=Telugu+House+Kanuru+Vijayawada&output=embed',
+  tel: 'tel:+919951473333',
+  wa: '919951473333',
+  address: 'Door No. 8-4/1, Kamayyathopu Centre, MG Road (Bandar Road), Near Megha Gas Station & Opp. Sonovision, Kanuru, Vijayawada, Andhra Pradesh \u2013 520007',
+  maps: 'https://www.google.com/maps/search/?api=1&query=Telugu+House+Kanuru+Vijayawada',
+  embed: 'https://www.google.com/maps?q=Telugu+House+Kanuru+Vijayawada&output=embed',
+  insta: 'https://instagram.com/teluguhouse_',
+};
+const waLink = (t: string) => `https://wa.me/${R.wa}?text=${encodeURIComponent(t)}`;
+
+type Page = 'home' | 'menu' | 'banquets' | 'contact';
+const pages: { id: Page; label: string; title: string }[] = [
+  { id: 'home', label: 'Home', title: 'Telugu House | Authentic Andhra Dining, Sweets & Banquets, Kanuru, Vijayawada' },
+  { id: 'menu', label: 'Menu', title: 'Menu | Telugu House, Vijayawada' },
+  { id: 'banquets', label: 'Banquets', title: 'Banquet Hall & Events | Telugu House, Vijayawada' },
+  { id: 'contact', label: 'Contact', title: 'Contact & Reservations | Telugu House, Vijayawada' },
+];
+const readPage = (): Page => {
+  const h = window.location.hash.replace('#/', '').replace('#', '');
+  return (['menu', 'banquets', 'contact'] as string[]).includes(h) ? (h as Page) : 'home';
 };
 
-const photos = {
-  hero: 'https://images.pexels.com/photos/28674660/pexels-photo-28674660.jpeg?auto=compress&cs=tinysrgb&h=1200&w=1800',
-  biryani: 'https://images.pexels.com/photos/34159106/pexels-photo-34159106.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
-  muttonBiryani: 'https://images.pexels.com/photos/16229982/pexels-photo-16229982.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
-  chickenStarter: 'https://images.pexels.com/photos/12737811/pexels-photo-12737811.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
-  spinach: 'https://images.pexels.com/photos/5031947/pexels-photo-5031947.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
-  andhraMeals: 'https://images.pexels.com/photos/32797056/pexels-photo-32797056.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1200',
-  chickenCurry: 'https://images.pexels.com/photos/29684985/pexels-photo-29684985.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
-  muttonCurry: 'https://images.pexels.com/photos/29684989/pexels-photo-29684989.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
-  fish: 'https://images.pexels.com/photos/37316378/pexels-photo-37316378.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1200',
-  apricot: 'https://images.pexels.com/photos/5310395/pexels-photo-5310395.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
-  dessert: 'https://images.pexels.com/photos/29699512/pexels-photo-29699512.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
-  beverage: 'https://images.pexels.com/photos/16970621/pexels-photo-16970621.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1000',
-  interiors: 'https://images.pexels.com/photos/13869876/pexels-photo-13869876.jpeg?auto=compress&cs=tinysrgb&h=1100&w=1600',
-  ambience: 'https://images.pexels.com/photos/37968303/pexels-photo-37968303.jpeg?auto=compress&cs=tinysrgb&h=1100&w=1600',
-  table: 'https://images.pexels.com/photos/36028724/pexels-photo-36028724.jpeg?auto=compress&cs=tinysrgb&h=1100&w=1600',
-};
-
-const menuItems = [
-  { name: 'Shahjahan Chicken Biryani', category: 'Biryani', description: 'Long-grain basmati rice, tender chicken and a slow-cooked blend of Andhra spices.', image: photos.biryani, confirmed: true },
-  { name: 'Mutton Nalli Gosht Biryani', category: 'Biryani', description: 'A rich biryani layered with bone-in nalli, masala and aromatic rice.', image: photos.muttonBiryani, confirmed: true },
-  { name: 'Spiced Chicken 65', category: 'Starters', description: 'Crisp, spiced chicken bites with a gentle Andhra-style kick.', image: photos.chickenStarter, sample: true },
-  { name: 'Andhra Vegetarian Meals', category: 'Vegetarian', description: 'Rice, curries and accompaniments inspired by a traditional South Indian thali.', image: photos.andhraMeals, sample: true },
-  { name: 'Spinach Delight', category: 'Vegetarian', description: 'A vibrant spinach preparation with toasted spices and fresh herbs.', image: photos.spinach, confirmed: true },
-  { name: 'Crispy Fish', category: 'Starters', description: 'Golden-brown fried fish with a bright, spiced finish.', image: photos.fish, sample: true },
-  { name: 'Country Chicken Curry', category: 'Non-Vegetarian', description: 'Chicken pieces simmered in a fragrant, deeply seasoned gravy.', image: photos.chickenCurry, sample: true },
-  { name: 'Mutton Curry', category: 'Non-Vegetarian', description: 'Bone-in mutton pieces in a rich Indian masala gravy.', image: photos.muttonCurry, sample: true },
-  { name: 'Apricot Delight', category: 'Desserts', description: 'A delicate apricot-led dessert to finish the meal on a sweet note.', image: photos.apricot, confirmed: true },
-  { name: 'Fresh Lime Cooler', category: 'Beverages', description: 'A refreshing citrus drink served bright and chilled.', image: photos.beverage, sample: true },
+const categories = [
+  { id: 'thalis', title: 'Traditional Thalis', kicker: 'Telugu Bhojanam', icon: Leaf, image: '/images/thali.jpg',
+    blurb: 'Authentic banana-leaf Telugu Bhojanam featuring classic curries, pappu, pachadi, podis and ghee.',
+    items: ['Telugu Bhojanam on banana leaf', 'Classic Andhra curries', 'Pappu', 'Pachadi', 'Podis', 'Ghee'] },
+  { id: 'biryanis', title: 'Signature Biryanis & Pulaos', kicker: 'Regional favourites', icon: Flame, image: '/images/biryani.jpg',
+    blurb: 'Signature regional biryanis and pulaos from the Andhra kitchen.',
+    items: ['Ulavacharu Chicken Biryani', 'Ulavacharu Vankaya (Brinjal) Biryani', 'Pachi Mirchi Kodi Pulao', 'Chicken Ghee Roast Biryani', 'Prawns Fry Biryani', 'Nalli Gosht Biryani', 'Shahjahan Biryani'] },
+  { id: 'starters', title: 'Andhra Starters & Curries', kicker: 'Bold and spicy', icon: Utensils, image: '/images/starters.jpg',
+    blurb: 'Fiery, flavourful starters and curries in the Andhra tradition.',
+    items: ['Gongura Prawns', 'Gongura Chicken', 'Telangana Kodi Wings', 'Kottimeera Kodi', 'Boondi Prawns', 'Apollo Fish', 'Vanilla Chicken'] },
+  { id: 'sweets', title: 'Desserts & Sweet Mantra', kicker: 'Traditional sweets', icon: Cookie, image: '/images/sweets.jpg',
+    blurb: 'Sweet Mantra is our exclusive traditional sweet and home-foods counter.',
+    items: ['Ghee Ariselu', 'Venna Undalu', 'Bellam Gavvalu', 'Apricot Delight', 'Fall Fudge Assortment', 'Butter & Chocolate Croissants', 'Fresh Pastry Display'] },
 ];
 
-const categories = ['All', 'Biryani', 'Starters', 'Vegetarian', 'Non-Vegetarian', 'Desserts', 'Beverages'];
-
-const galleryItems = [
-  { image: photos.hero, label: 'Chicken dum biryani', size: 'large' },
-  { image: photos.interiors, label: 'Warm dining ambience', size: 'tall' },
-  { image: photos.muttonBiryani, label: 'Mutton nalli biryani', size: 'standard' },
-  { image: photos.spinach, label: 'Spinach delight', size: 'standard' },
-  { image: photos.chickenCurry, label: 'Traditional chicken curry', size: 'wide' },
-  { image: photos.apricot, label: 'Apricot delight', size: 'standard' },
-  { image: photos.andhraMeals, label: 'Andhra vegetarian meals', size: 'standard' },
-  { image: photos.ambience, label: 'An evening at the table', size: 'wide' },
+const features = [
+  { icon: Leaf, title: 'Banana-Leaf Meals', text: 'Traditional Telugu Bhojanam' },
+  { icon: Flame, title: 'Signature Biryanis', text: 'Ulavacharu to Nalli Gosht' },
+  { icon: Cookie, title: 'Sweet Mantra', text: 'Traditional sweets counter' },
+  { icon: PartyPopper, title: 'Banquet Hall', text: 'Up to 500 guests' },
+  { icon: Car, title: 'Free Parking', text: 'On-site and street' },
+];
+const facilities = [
+  { icon: Car, text: 'Free on-site & street parking' },
+  { icon: Accessibility, text: 'Wheelchair accessible' },
+  { icon: Snowflake, text: 'Air-conditioned dining & banquet hall' },
+  { icon: Truck, text: 'Takeaway & online delivery' },
+];
+const partners = [
+  { name: 'Swiggy', note: 'Online food delivery', href: 'https://www.swiggy.com', icon: Truck },
+  { name: 'Zomato', note: 'Delivery & table reservations', href: 'https://www.zomato.com', icon: Truck },
+  { name: 'EazyDiner', note: 'Table reservations & dining offers', href: 'https://www.eazydiner.com', icon: CalendarCheck },
+  { name: 'District', note: 'Table reservations & dining offers', href: 'https://www.district.in', icon: CalendarCheck },
+  { name: 'Instagram', note: '@teluguhouse_', href: R.insta, icon: Instagram },
+];
+const gallery = [
+  { src: '/images/gallery-1.jpg', alt: 'Telugu House restaurant facade' },
+  { src: '/images/gallery-2.jpg', alt: 'Warm modern restaurant seating' },
+  { src: '/images/gallery-3.jpg', alt: 'Telugu House streetfront gathering' },
+  { src: '/images/gallery-4.jpg', alt: 'Warm Indian restaurant dining scene' },
+  { src: '/images/gallery-5.jpg', alt: 'A delicious meal at Telugu House' },
+  { src: '/images/gallery-6.jpg', alt: 'Banquet hall' },
 ];
 
-const highlights = [
-  { value: '4.5', detail: 'Google Rating', icon: Star },
-  { value: '2,566+', detail: 'Google Reviews', icon: Quote },
-  { value: 'Andhra', detail: 'Authentic Cuisine', icon: Flame },
-  { value: '₹400–₹1,600', detail: 'Approx. per person', icon: UtensilsCrossed },
+const navItems = [
+  { label: 'Home', id: 'top' },
+  { label: 'Menu', id: 'menu' },
+  { label: 'Banquets', id: 'banquets' },
+  { label: 'About', id: 'about' },
+  { label: 'Gallery', id: 'gallery' },
+  { label: 'Contact', id: 'contact' },
 ];
 
 function App() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [reservationMessage, setReservationMessage] = useState('');
-  const [isScrolled, setIsScrolled] = useState(false);
+  useReveal();
+  const [page, setPage] = useState<Page>(readPage);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [section, setSection] = useState('top');
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const on = () => { setPage(readPage()); setOpen(false); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
   }, []);
-
   useEffect(() => {
-    document.body.style.overflow = lightboxIndex !== null ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [lightboxIndex]);
-
+    const on = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+  useEffect(() => { document.title = pages.find((p) => p.id === page)?.title ?? ''; }, [page]);
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (lightboxIndex === null) return;
-      if (event.key === 'Escape') setLightboxIndex(null);
-      if (event.key === 'ArrowRight') setLightboxIndex((lightboxIndex + 1) % galleryItems.length);
-      if (event.key === 'ArrowLeft') setLightboxIndex((lightboxIndex - 1 + galleryItems.length) % galleryItems.length);
+    if (page !== 'home') return;
+    const ids = ['menu', 'banquets', 'about', 'gallery', 'contact'];
+    const on = () => {
+      let cur = 'top';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.45) cur = id;
+      }
+      setSection(cur);
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxIndex]);
-
-  const filteredMenu = useMemo(
-    () => activeCategory === 'All' ? menuItems : menuItems.filter((item) => item.category === activeCategory),
-    [activeCategory],
-  );
-
-  const goTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    setMobileMenuOpen(false);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, [page]);
+  const goSection = (id: string) => {
+    setOpen(false);
+    const run = () => {
+      if (id === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+      else document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    };
+    if (readPage() !== 'home') { window.location.hash = '#/'; setTimeout(run, 150); } else run();
   };
 
-  const handleReservation = (event: FormEvent<HTMLFormElement>) => {
+  return (
+    <div className="site">
+      <Splash />
+      <Header page={page} open={open} scrolled={scrolled} onToggle={() => setOpen(!open)} current={page === 'home' ? section : page} onNav={goSection} />
+      <main key={page}>
+        {page === 'home' && <HomePage />}
+        {page === 'menu' && <MenuPage />}
+        {page === 'banquets' && <BanquetPage />}
+        {page === 'contact' && <ContactPage />}
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function Header({ open, scrolled, onToggle, current, onNav }: { page: Page; open: boolean; scrolled: boolean; onToggle: () => void; current: string; onNav: (id: string) => void }) {
+  return (
+    <header className={`header ${scrolled ? 'header-scrolled' : ''}`}>
+      <div className="wrap header-inner">
+        <a href="#/" className="brand" aria-label="Telugu House home">
+          <img src="/logo.png" alt="" className="brand-logo" />
+          <span className="brand-type"><strong>TELUGU HOUSE</strong><span lang="te">{R.telugu}</span></span>
+        </a>
+        <nav className={'nav' + (open ? ' nav-open' : '')} aria-label="Primary">
+          {navItems.map((n) => (
+            <a key={n.id} href={n.id === 'top' ? '#/' : '#/' + n.id} onClick={(e) => { e.preventDefault(); onNav(n.id); }} className={current === n.id ? 'active' : ''} aria-current={current === n.id ? 'true' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+        <div className="header-actions">
+          <a className="btn btn-gold btn-sm header-cta" href="#/contact">Reserve a Table</a>
+          <button className="menu-toggle" onClick={onToggle} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
+            {open ? <X size={22} /> : <MenuIcon size={22} />}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function Title({ eyebrow, title, text, center = false }: { eyebrow: string; title: string; text?: string; center?: boolean }) {
+  return (
+    <div className={`title ${center ? 'title-center' : ''}`}>
+      <div className="eyebrow">{eyebrow}</div>
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </div>
+  );
+}
+
+function HomePage() {
+  return (
+    <>
+      <section className="hero" id="top">
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            
+            <div className="hero-script" lang="te">{R.telugu}</div>
+            <h1>Telugu <em>House</em></h1>
+            <div className="hero-lotus" aria-hidden="true">
+              <span />
+              <svg width="44" height="26" viewBox="0 0 48 28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M24 3C30 10 30 19 24 25C18 19 18 10 24 3Z" />
+                <path d="M22 25C13 24 7 18 5 10C13 10 19 15 22 25Z" />
+                <path d="M26 25C35 24 41 18 43 10C35 10 29 15 26 25Z" />
+              </svg>
+              <span />
+            </div>
+            <p className="hero-tagline">is a restaurant, sweet shop (Sweet Mantra), and banquet venue in Kanuru, Vijayawada</p>
+            <p className="lede">Celebrating the rich culinary heritage of Andhra Pradesh with traditional banana-leaf meals, signature regional biryanis, artisanal sweets and grand celebrations.</p>
+            <div className="actions">
+              <a className="btn btn-gold" href="#/menu">Explore Menu <ArrowRight size={16} /></a>
+              <a className="btn btn-ghost" href="#/banquets">Book a Banquet</a>
+            </div>
+            <ul className="hero-facts">
+              <li><Clock3 size={16} /> Open daily until 11:00 PM</li>
+              <li><Car size={16} /> Free parking</li>
+              <li><Snowflake size={16} /> Air-conditioned</li>
+            </ul>
+          </div>
+          <div className="hero-promo"><PromoSlider /></div>
+        </div>
+      </section>
+
+      <div id="menu" className="home-menu"><MenuSection /></div>
+
+      <section className="section-tight" id="banquets">
+        <div className="wrap">
+          <div className="banner">
+            <BanquetBackdrop />
+            <div className="banner-overlay" />
+            <div className="banner-copy">
+              <div className="eyebrow">Banquet Hall &amp; Private Events</div>
+              <h2>Grand celebrations, <em>served the Telugu way.</em></h2>
+              <p>Weddings, receptions, birthdays, family gatherings and corporate events in an air-conditioned hall with in-house veg and non-veg catering.</p>
+              <div className="banner-stats"><div><strong>120</strong><span>Seated guests</span></div><div><strong>500</strong><span>Floating guests</span></div></div>
+              <div className="actions"><a className="btn btn-gold" href="#/banquets">Plan Your Event <ArrowRight size={16} /></a><a className="btn btn-ghost" href={R.tel}><Phone size={15} /> Call Now</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <AboutSection />
+
+      <section className="section alt" id="gallery">
+        <div className="wrap">
+          <Title eyebrow="Gallery" title="A feast for the eyes" center />
+          <div className="th-gallery">
+            {[{ src: '/images/gallery-5.jpg', alt: 'A delicious meal at Telugu House' }, { src: '/images/gallery-1.jpg', alt: 'Telugu House restaurant facade' }, { src: '/images/gallery-2.jpg', alt: 'Warm modern restaurant seating' }, { src: '/images/gallery-3.jpg', alt: 'Telugu House streetfront gathering' }, { src: '/images/gallery-4.jpg', alt: 'Warm Indian restaurant dining scene' }].map((g, i) => <figure className="th-photo" key={g.src}><img src={g.src} alt={g.alt} loading="lazy" /><figcaption>{g.alt}</figcaption></figure>)}
+          </div>
+        </div>
+      </section>
+
+      <Partners /><ContactBlock />
+    </>
+  );
+}
+
+function Partners() {
+  return (
+    <section className="section">
+      <div className="wrap">
+        <Title eyebrow="Order & Reserve" title="Your table, your way" text="Reserve a table, order delivery, or follow us for updates." center />
+        <div className="partner-grid">
+          {partners.map(({ name, note, href, icon: Icon }) => (
+            <a className="partner" href={href} target="_blank" rel="noreferrer" key={name}>
+              <Icon size={22} strokeWidth={1.5} /><strong>{name}</strong><span>{note}</span><ExternalLink size={14} className="partner-ext" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MenuSection() {
+  const [active, setActive] = useState(categories[0].id);
+  const cat = categories.find((c) => c.id === active) ?? categories[0];
+  return (
+    <>
+      <section className="menu-top">
+        <div className="wrap">
+          <div className="menu-bar" role="group" aria-label="Menu categories">
+            {categories.map((c) => (
+              <button key={c.id} type="button" className={active === c.id ? 'active' : ''} aria-pressed={active === c.id} onClick={() => setActive(c.id)}>
+                <strong>{c.title}</strong>
+                <span>{c.items.length} dishes</span>
+              </button>
+            ))}
+          </div>
+          <div className="menu-panel">
+            {['thalis', 'biryanis', 'starters', 'sweets'].includes(cat.id)
+              ? <div className="menu-gallery"><MenuGallery key={cat.id} category={cat.id} ext={cat.id === 'sweets' ? 'jpg' : 'webp'} fallback={cat.image} /></div>
+              : <div className="menu-art"><img src={cat.image} alt={cat.title} /></div>}
+            <div>
+              <div className="eyebrow">{cat.kicker}</div>
+              <h2 className="menu-title">{cat.title}</h2>
+              <p className="menu-blurb">{cat.blurb}</p>
+              <ul className="menu-list">{cat.items.map((it) => <li key={it}>{it}</li>)}</ul>
+              <p className="menu-note">Dishes are subject to availability. Call us to enquire.</p>
+              <div className="actions"><a className="btn btn-gold" href={R.tel}><Phone size={15} /> Call to Enquire</a><a className="btn btn-ghost" href="#/contact">Reserve a Table</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function MenuPage() {
+  return (
+    <>
+      <MenuSection />
+      <Partners />
+    </>
+  );
+}
+function BanquetPage() {
+  const amenities = [
+    'Air-conditioned banquet hall',
+    '1 complimentary air-conditioned changing / bridal room',
+    'Exclusive in-house veg and non-veg catering',
+    'Outside decorators permitted',
+    'In-house sound and music guidelines apply; outside DJs restricted',
+    'Outside food and alcohol not permitted',
+  ];
+  const events = ['Weddings', 'Receptions', 'Birthdays', 'Family gatherings', 'Corporate events'];
+  return (
+    <>
+      <PageHero eyebrow="Banquet Hall & Private Events" title="Celebrate under one roof" text="An air-conditioned banquet hall for weddings, receptions, birthdays, family gatherings and corporate events." image="/images/banquet.jpg" />
+      <section className="section">
+        <div className="wrap">
+          <div className="stat-row">
+            <div><strong>120</strong><span>Seated guests</span></div>
+            <div><strong>500</strong><span>Floating guests</span></div>
+            <div><strong>1</strong><span>Complimentary bridal room</span></div>
+          </div>
+          <div className="two-col">
+            <div>
+              <Title eyebrow="Ideal for" title="Every occasion" />
+              <ul className="chip-list">{events.map((e) => <li key={e}>{e}</li>)}</ul>
+            </div>
+            <div>
+              <Title eyebrow="Amenities & Policies" title="What to expect" />
+              <ul className="check-list">{amenities.map((a) => <li key={a}><Users size={18} /> {a}</li>)}</ul>
+            </div>
+          </div>
+          <div className="cta-card">
+            <div><h3>Book your date</h3><p>Call us directly. A 50% advance is required to block your dates.</p></div>
+            <div className="actions">
+              <a className="btn btn-gold" href={R.tel}><Phone size={15} /> {R.phone}</a>
+              <a className="btn btn-ghost" href={waLink('Hello Telugu House, I would like to enquire about the banquet hall.')} target="_blank" rel="noreferrer">WhatsApp Enquiry</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function ContactPage() {
+  const [message, setMessage] = useState('');
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
+  const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
+    if (!form.checkValidity()) { form.reportValidity(); return; }
     const d = new FormData(form);
     const text = `Hello Telugu House, I'd like to reserve a table.
 Name: ${d.get('name')}
@@ -143,256 +365,177 @@ Date: ${d.get('date')}
 Time: ${d.get('time')}
 Guests: ${d.get('guests')}
 Requests: ${d.get('requests') || 'None'}`;
-    window.open(`https://wa.me/919951473333?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    setReservationMessage('WhatsApp is opening. Send the message to complete your request.');
+    window.open(waLink(text), '_blank', 'noopener');
+    setMessage('WhatsApp is opening. Send the message to complete your request.');
     form.reset();
   };
-
   return (
-    <div className="site-shell">
-      <Header isScrolled={isScrolled} mobileMenuOpen={mobileMenuOpen} onToggle={() => setMobileMenuOpen(!mobileMenuOpen)} onNavigate={goTo} />
-      <main>
-        <HeroSection onExplore={() => goTo('menu')} onReserve={() => goTo('reservation')} />
-        <RestaurantHighlights />
-        <AboutSection onExplore={() => goTo('menu')} />
-        <SignatureDishes onExplore={() => goTo('menu')} />
-        <MenuSection activeCategory={activeCategory} onCategoryChange={setActiveCategory} filteredMenu={filteredMenu} />
-        <WhyVisitSection />
-        <GallerySection onOpen={(index) => setLightboxIndex(index)} />
-        <ReviewsSection />
-        <ReservationSection message={reservationMessage} onSubmit={handleReservation} />
-        <LocationSection />
-        <FinalCTA onExplore={() => goTo('menu')} />
-      </main>
-      <Footer onNavigate={goTo} />
-      {lightboxIndex !== null && <Lightbox index={lightboxIndex} onClose={() => setLightboxIndex(null)} onChange={setLightboxIndex} />}
+    <>
+      <PageHero eyebrow="Visit & Reserve" title="We'd love to host you" text="Find us in Kanuru, call ahead, or send a reservation request on WhatsApp." />
+      <section className="section">
+        <div className="wrap two-col">
+          <div className="info-list">
+            <div className="info"><MapPin size={20} /><div><strong>Address</strong><p>{R.address}</p></div></div>
+            <div className="info"><Phone size={20} /><div><strong>Phone</strong><a href={R.tel}>{R.phone}</a></div></div>
+            <div className="info"><Clock3 size={20} /><div><strong>Timings</strong><p>Daily, 9:00 AM &ndash; 11:00 PM<br />Main dining: 12:00 PM &ndash; 11:00 PM</p></div></div>
+            <ul className="chip-list">{facilities.map((f) => <li key={f.text}>{f.text}</li>)}</ul>
+            <div className="actions"><a className="btn btn-gold" href={R.maps} target="_blank" rel="noreferrer">Get Directions <ArrowRight size={16} /></a><a className="btn btn-ghost" href={R.tel}><Phone size={15} /> Call Now</a></div>
+          </div>
+          <div className="map"><iframe title="Telugu House location map" src={R.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
+        </div>
+      </section>
+      <section className="section alt">
+        <div className="wrap form-wrap">
+          <Title eyebrow="Table Reservation" title="Request a table" text="Your request is sent via WhatsApp. A reservation is confirmed only when the restaurant replies." />
+          <form className="form" onSubmit={submit} noValidate>
+            <div className="form-row">
+              <label>Full Name<input type="text" name="name" placeholder="Your name" required /></label>
+              <label>Phone Number<input type="tel" name="phone" placeholder="+91" pattern="\+?[0-9 \-]{10,15}" required /></label>
+            </div>
+            <div className="form-row">
+              <label>Date<input type="date" name="date" min={today} required /></label>
+              <label>Time<input type="time" name="time" required /></label>
+            </div>
+            <div className="form-row">
+              <label>Guests<select name="guests" defaultValue="2"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></label>
+              <label>Special Requests<input type="text" name="requests" placeholder="Optional" /></label>
+            </div>
+            <button className="btn btn-gold form-submit" type="submit">Send on WhatsApp</button>
+            {message && <div className="form-message" role="status">{message}</div>}
+          </form>
+        </div>
+      </section>
+      <Partners />
+    </>
+  );
+}
+
+function PageHero({ eyebrow, title, text, image }: { eyebrow: string; title: string; text: string; image?: string }) {
+  return (
+    <section className="page-hero">
+      {image === '/images/banquet.jpg' ? <BanquetBackdrop /> : image && <img src={image} alt="" />}
+      <div className="page-hero-overlay" />
+      <div className="wrap page-hero-copy">
+        <div className="eyebrow">{eyebrow}</div>
+        <h1>{title}</h1>
+        <p>{text}</p>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="wrap footer-grid">
+        <div>
+          <a href="#/" className="brand"><img src="/logo.png" alt="" className="brand-logo" /><span className="brand-type"><strong>TELUGU HOUSE</strong><span lang="te">{R.telugu}</span></span></a>
+          <p className="footer-text">Celebrating the rich culinary heritage of Andhra Pradesh.</p>
+          <a className="social" href={R.insta} target="_blank" rel="noreferrer"><Instagram size={16} /> @teluguhouse_</a>
+        </div>
+        <div className="footer-links"><strong>Explore</strong>{pages.map((p) => <a key={p.id} href={p.id === 'home' ? '#/' : `#/${p.id}`}>{p.label}</a>)}</div>
+        <div className="footer-links"><strong>Visit Us</strong><p>{R.address}</p><a href={R.tel}>{R.phone}</a><span>Daily 9:00 AM &ndash; 11:00 PM</span></div>
+      </div>
+      <div className="wrap footer-bottom"><span>&copy; 2026 Telugu House. All rights reserved.</span><span>Kanuru &middot; Vijayawada</span></div>
+    </footer>
+  );
+}
+
+function ContactBlock() {
+  return (
+    <section className="section alt" id="contact">
+      <div className="wrap two-col">
+        <div className="info-list">
+          <Title eyebrow="Visit & Reserve" title="Find Telugu House" />
+          <div className="info"><MapPin size={20} /><div><strong>Address</strong><p>{R.address}</p></div></div>
+          <div className="info"><Phone size={20} /><div><strong>Phone</strong><a href={R.tel}>{R.phone}</a></div></div>
+          <div className="info"><Clock3 size={20} /><div><strong>Timings</strong><p>Daily, 9:00 AM &ndash; 11:00 PM<br />Main dining: 12:00 PM &ndash; 11:00 PM</p></div></div>
+          <ul className="chip-list">{facilities.map((f) => <li key={f.text}>{f.text}</li>)}</ul>
+          <div className="actions">
+            <a className="btn btn-gold" href="#/contact">Reserve a Table <ArrowRight size={16} /></a>
+            <a className="btn btn-ghost" href={R.maps} target="_blank" rel="noreferrer">Get Directions</a>
+          </div>
+        </div>
+        <div className="map"><iframe title="Telugu House location map" src={R.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
+      </div>
+    </section>
+  );
+}
+
+function Splash() {
+  const [phase, setPhase] = useState<'show' | 'hide' | 'done'>(() => {
+    try { return sessionStorage.getItem('th-splash') ? 'done' : 'show'; } catch { return 'show'; }
+  });
+  useEffect(() => {
+    if (phase === 'done') return;
+    document.body.style.overflow = 'hidden';
+    const t1 = setTimeout(() => setPhase('hide'), 3300);
+    const t2 = setTimeout(() => {
+      setPhase('done');
+      document.body.style.overflow = '';
+      try { sessionStorage.setItem('th-splash', '1'); } catch { /* ignore */ }
+    }, 4000);
+    return () => { clearTimeout(t1); clearTimeout(t2); document.body.style.overflow = ''; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  if (phase === 'done') return null;
+  return (
+    <div className={'splash' + (phase === 'hide' ? ' splash-hide' : '')} aria-hidden="true" onClick={() => setPhase('hide')}>
+      <div className="splash-logo-wrap">
+        <svg className="splash-arcs" viewBox="0 0 200 200" aria-hidden="true">
+          <path className="splash-arc" pathLength="1" d="M100 6 A94 94 0 0 1 100 194" />
+          <path className="splash-arc splash-arc-b" pathLength="1" d="M100 194 A94 94 0 0 1 100 6" />
+          <path className="splash-arc splash-arc-in" pathLength="1" d="M100 14 A86 86 0 0 0 100 186" />
+          <path className="splash-arc splash-arc-in splash-arc-in-b" pathLength="1" d="M100 186 A86 86 0 0 0 100 14" />
+        </svg>
+        <img src="/logo.png?v=2" alt="" className="splash-logo" />
+      </div>
+      <strong className="splash-name">TELUGU HOUSE</strong>
+      <span className="splash-telugu" lang="te">{R.telugu}</span>
+      <span className="splash-line" />
     </div>
   );
 }
 
-function BrandLockup({ light = false }: { light?: boolean }) {
-  return (
-    <a href="#home" className={`brand-lockup ${light ? 'brand-lockup-light' : ''}`} aria-label="Telugu House home">
-      <img src="/Screenshot_2026-12-10_142918.png" alt="Telugu House logo" className="brand-logo" />
-      <span className="brand-type">
-        <strong>TELUGU HOUSE</strong>
-        <span>తెలుగు హౌస్</span>
-      </span>
-    </a>
-  );
-}
+function TypedTitle() {
+  const full = 'Telugu House';
+  const split = 7; // "Telugu " is white, "House" is orange
+  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [n, setN] = useState(reduced ? full.length : 0);
 
-function Header({ isScrolled, mobileMenuOpen, onToggle, onNavigate }: { isScrolled: boolean; mobileMenuOpen: boolean; onToggle: () => void; onNavigate: (id: string) => void }) {
-  const navItems = [
-    ['Home', 'home'], ['About Us', 'about'], ['Menu', 'menu'], ['Gallery', 'gallery'], ['Reviews', 'reviews'], ['Contact', 'contact'],
-  ];
-  return (
-    <header className={`site-header ${isScrolled ? 'site-header-scrolled' : ''}`}>
-      <div className="container header-inner">
-        <BrandLockup />
-        <nav className={`desktop-nav ${mobileMenuOpen ? 'mobile-nav-open' : ''}`} aria-label="Primary navigation">
-          {navItems.map(([label, id]) => <button key={id} onClick={() => onNavigate(id)}>{label}</button>)}
-        </nav>
-        <div className="header-actions">
-          <button className="button button-small button-primary header-reserve" onClick={() => onNavigate('reservation')}>Reserve a Table <ArrowRight size={15} /></button>
-          <button className="mobile-menu-button" onClick={onToggle} aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileMenuOpen}>
-            {mobileMenuOpen ? <X size={22} /> : <MenuIcon size={22} />}
-          </button>
-        </div>
-      </div>
-    </header>
-  );
-}
+  useEffect(() => {
+    if (reduced) return;
+    let timer = 0;
+    let i = 0;
+    const tick = () => {
+      if (i >= full.length) {
+        // fully typed: hold, then clear instantly and start typing again
+        timer = window.setTimeout(() => { i = 0; setN(0); timer = window.setTimeout(tick, 500); }, 3000);
+        return;
+      }
+      i += 1;
+      setN(i);
+      timer = window.setTimeout(tick, 150);
+    };
+    const wait = () => {
+      if (document.querySelector('.splash')) { timer = window.setTimeout(wait, 150); return; }
+      timer = window.setTimeout(tick, 350);
+    };
+    wait();
+    return () => window.clearTimeout(timer);
+  }, [reduced]);
 
-function HeroSection({ onExplore, onReserve }: { onExplore: () => void; onReserve: () => void }) {
+  const first = full.slice(0, Math.min(n, split));
+  const second = n > split ? full.slice(split, n) : '';
+  const rest = full.slice(n);
   return (
-    <section className="hero-section" id="home">
-      
-      <div className="container hero-grid">
-        <div className="hero-copy fade-up">
-          <div className="eyebrow"><span className="eyebrow-line" /> WELCOME TO </div>
-          <h1>Telugu<br /><em>House</em></h1>
-          <div className="hero-divider" aria-hidden="true"><span className="hero-divider-line" /><Leaf size={16} strokeWidth={1.4} /><span className="hero-divider-line" /></div>
-          <p className="hero-lede">Tradition on every plate</p>
-          <p className="hero-telugu-line">తెలుగు రుచులు <span>•</span> మన సంప్రదాయం</p>
-          <div className="hero-actions">
-            <button className="button button-primary" onClick={onExplore}>Explore Our Menu <ArrowRight size={16} /></button>
-            <button className="text-button" onClick={onReserve}>Reserve Your Table <span className="text-button-arrow">↗</span></button>
-          </div>
-          <div className="hero-footnote"><span className="hero-footnote-mark">✦</span> Kanuru, Vijayawada <span className="hero-footnote-separator" /> Dine-in · Takeaway · Delivery</div>
-        </div>
-      </div>
-      <div className="hero-visual fade-in">
-        <div className="hero-image-wrap">
-          <img src="/hero.jpg" width="1148" height="1371" fetchPriority="high" alt="Traditional Andhra vegetarian meals thali served on a banana leaf" />
-          <div className="hero-image-tint" />
-        </div>
-      </div>
-      <button className="scroll-cue" onClick={() => document.getElementById('highlights')?.scrollIntoView({ behavior: 'smooth' })} aria-label="Scroll to highlights"><span>Scroll to discover</span><ArrowDown size={17} /></button>
-    </section>
+    <span aria-hidden="true">
+      {first}
+      {second && <em>{second}</em>}
+      {!reduced && <span className="type-caret" />}
+      <span style={{ visibility: 'hidden' }}>{rest}</span>
+    </span>
   );
-}
-
-function RestaurantHighlights() {
-  return (
-    <section className="highlights-section" id="highlights">
-      <div className="container highlights-grid">
-        {highlights.map(({ value, detail, icon: Icon }) => (
-          <div className="highlight-item" key={detail}>
-            <Icon size={18} strokeWidth={1.5} className="highlight-icon" />
-            <div><strong>{value}</strong><span>{detail}</span></div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function SectionHeading({ eyebrow, title, description, align = 'left' }: { eyebrow: string; title: string; description?: string; align?: 'left' | 'center' }) {
-  return (
-    <div className={`section-heading section-heading-${align}`}>
-      <div className="eyebrow"><span className="eyebrow-line" /> {eyebrow}</div>
-      <h2>{title}</h2>
-      {description && <p>{description}</p>}
-    </div>
-  );
-}
-
-function AboutSection({ onExplore }: { onExplore: () => void }) {
-  return (
-    <section className="about-section section-pad" id="about">
-      <div className="container about-grid">
-        <div className="about-visual">
-          <div className="about-image-main"><img src={photos.interiors} alt="Warm, welcoming dining interior" loading="lazy" /></div>
-          <div className="about-image-detail"><img src={photos.andhraMeals} alt="Traditional Indian vegetarian meal with rice and curries" loading="lazy" /></div>
-          <div className="about-stamp"><span>Telugu</span><strong>రుచులు</strong><small>Since every meal matters</small></div>
-        </div>
-        <div className="about-copy">
-          <SectionHeading eyebrow="Our Story" title="A Taste of Tradition, A Celebration of Flavour" />
-          <p className="body-large">Discover the warmth of Telugu hospitality and the rich flavours of Andhra-inspired cuisine at Telugu House. Enjoy delicious food, welcoming service and a comfortable dining experience with your family and friends.</p>
-          <div className="about-list">
-            {['Authentic Andhra-inspired flavours.', 'Warm hospitality.', 'Comfortable family dining.', 'Delicious food experiences.'].map((item) => <div className="about-list-item" key={item}><span><Check size={13} /></span>{item}</div>)}
-          </div>
-          <button className="button button-outline" onClick={onExplore}>Explore Our Menu <ArrowRight size={16} /></button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SignatureDishes({ onExplore }: { onExplore: () => void }) {
-  const dishes = [
-    { title: 'Shahjahan Chicken Biryani', note: 'Aromatic · Tender · Regal', image: photos.biryani },
-    { title: 'Mutton Nalli Gosht Biryani', note: 'Rich · Bone-in · Slow-cooked', image: photos.muttonBiryani },
-    { title: 'Spinach Delight', note: 'Fresh · Vibrant · Wholesome', image: photos.spinach },
-    { title: 'Apricot Delight', note: 'Silken · Fruity · Delicate', image: photos.apricot },
-  ];
-  return (
-    <section className="signature-section section-pad" id="signature">
-      <div className="container">
-        <div className="signature-topline"><SectionHeading eyebrow="From Our Kitchen" title="Flavours Worth Celebrating" description="Discover some of the popular favourites at Telugu House." /><button className="text-button desktop-only" onClick={onExplore}>View full menu <ChevronRight size={16} /></button></div>
-        <div className="dish-grid">
-          {dishes.map((dish, index) => <article className={`dish-card ${index === 0 ? 'dish-card-feature' : 'dish-card-row'}`} key={dish.title}><div className="dish-image"><img src={dish.image} alt={`${dish.title} food photography`} loading="lazy" /><span className="dish-number">0{index + 1}</span></div><div className="dish-card-copy"><p>{dish.note}</p><h3>{dish.title}</h3><span className="dish-arrow"><ArrowRight size={18} /></span></div></article>)}
-        </div>
-        <div className="mobile-only center-button"><button className="text-button" onClick={onExplore}>View full menu <ChevronRight size={16} /></button></div>
-        <p className="photo-disclaimer">Food photography shown for presentation purposes.</p>
-      </div>
-    </section>
-  );
-}
-
-function MenuSection({ activeCategory, onCategoryChange, filteredMenu }: { activeCategory: string; onCategoryChange: (category: string) => void; filteredMenu: typeof menuItems }) {
-  return (
-    <section className="menu-section section-pad" id="menu">
-      <div className="container">
-        <SectionHeading eyebrow="The Menu" title="Explore Our Menu" description="Discover flavours inspired by Andhra's rich culinary traditions." align="center" />
-        <div className="menu-filter" aria-label="Menu categories">
-          {categories.map((category) => <button key={category} className={activeCategory === category ? 'active' : ''} onClick={() => onCategoryChange(category)} aria-pressed={activeCategory === category}>{category}</button>)}
-        </div>
-        <div className="menu-grid">
-          {filteredMenu.map((item) => <article className="menu-card" key={item.name}><div className="menu-card-image"><img src={item.image} alt={`${item.name} food photography`} loading="lazy" /><span className="menu-category">{item.category}</span></div><div className="menu-card-content"><div><h3>{item.name}</h3><p>{item.description}</p></div>{item.confirmed ? <span className="confirmed-mark" title="Popular dish provided by the restaurant"><Check size={14} /></span> : item.sample ? <span className="sample-label">Sample</span> : null}</div></article>)}
-        </div>
-        <div className="menu-footer"><p>Menu and prices subject to confirmation by the restaurant.</p><a className="button button-outline" href={restaurant.phoneHref}>Call to Enquire <Phone size={15} /></a></div>
-      </div>
-    </section>
-  );
-}
-
-function WhyVisitSection() {
-  const reasons = [
-    { title: 'Authentic Flavours', text: 'Enjoy food inspired by Andhra culinary traditions.', icon: Flame },
-    { title: 'Family-Friendly Dining', text: 'A welcoming place to enjoy meals together.', icon: Users },
-    { title: 'Warm Hospitality', text: 'A comfortable and pleasant dining experience.', icon: Heart },
-    { title: 'Convenient Dining Options', text: 'Dine-in, takeaway and no-contact delivery options.', icon: Truck },
-  ];
-  return (
-    <section className="why-section section-pad">
-      <div className="container why-grid">
-        <div className="why-copy"><SectionHeading eyebrow="Why Telugu House" title="Come as guests. Leave as family." description="Good food is only the beginning. It is the feeling around the table that brings us back." /><div className="why-detail"><span className="why-detail-icon"><Leaf size={18} /></span><span>Made for sharing, gathering and coming back to.</span></div></div>
-        <div className="reasons-grid">{reasons.map(({ title, text, icon: Icon }, index) => <div className="reason-card" key={title}><span className="reason-index">0{index + 1}</span><Icon size={24} strokeWidth={1.5} className="reason-icon" /><h3>{title}</h3><p>{text}</p></div>)}</div>
-      </div>
-    </section>
-  );
-}
-
-function GallerySection({ onOpen }: { onOpen: (index: number) => void }) {
-  return (
-    <section className="gallery-section section-pad" id="gallery">
-      <div className="container"><div className="gallery-heading"><SectionHeading eyebrow="A Visual Feast" title="A Feast for the Eyes" description="A glimpse into the flavours, textures and tables that make a meal feel special." /><span className="gallery-side-note"><ImageIcon size={17} /> Explore the gallery</span></div><div className="gallery-grid">{galleryItems.map((item, index) => <button className={`gallery-item gallery-item-${item.size}`} key={item.label} onClick={() => onOpen(index)} aria-label={`Open ${item.label} photo`}><img src={item.image} alt={`Illustrative ${item.label} photography`} loading="lazy" /><span className="gallery-overlay"><span>{item.label}</span><span className="gallery-plus">+</span></span></button>)}</div></div>
-    </section>
-  );
-}
-
-function ReviewsSection() {
-  return (
-    <section className="reviews-section section-pad" id="reviews">
-      <div className="container reviews-grid">
-        <div className="review-score"><div className="review-score-top"><span className="review-score-number">4.5</span><div className="review-stars">{[1, 2, 3, 4, 5].map((star) => <Star key={star} size={17} fill="currentColor" />)}</div></div><p>Google Rating</p><span className="review-count">2,566 Google Reviews</span><a className="button button-cream" href={restaurant.directions} target="_blank" rel="noreferrer">Read More Google Reviews <ExternalLink size={14} /></a></div>
-        <div className="reviews-copy"><SectionHeading eyebrow="Kind Words" title="What Our Guests Say" description="The moments guests remember most are often the simplest ones: a delicious plate, a warm welcome and a table shared well." /><div className="review-themes"><div><span>Tasty food</span><span>Friendly staff</span><span>Comfortable family dining</span></div><div><span>Beautiful ambience</span><span>Fast service</span></div></div><p className="review-note"><Quote size={16} /> Themes shown from available customer feedback. Exact review quotations are not reproduced here.</p></div>
-      </div>
-    </section>
-  );
-}
-
-function ReservationSection({ message, onSubmit }: { message: string; onSubmit: (event: FormEvent<HTMLFormElement>) => void }) {
-  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
-  return (
-    <section className="reservation-section section-pad" id="reservation">
-      <div className="container reservation-grid">
-        <div className="reservation-copy"><SectionHeading eyebrow="Make It A Moment" title="Your Table Awaits" description="Planning a family outing or a meal with friends? Get in touch with Telugu House to enquire about your table." /><div className="reservation-callout"><CalendarDays size={20} /><div><strong>Planning ahead?</strong><span>Call us on <a href={restaurant.phoneHref}>{restaurant.phone}</a> to confirm availability.</span></div></div><a className="text-button" href={restaurant.phoneHref}>Call Now <Phone size={15} /></a></div>
-        <form className="reservation-form" onSubmit={onSubmit} noValidate><div className="form-row"><label>Full Name<input type="text" name="name" placeholder="Your name" required /></label><label>Phone Number<input type="tel" name="phone" placeholder="+91" pattern="\+?[0-9 \-]{10,15}" required /></label></div><div className="form-row"><label>Reservation Date<input type="date" name="date" min={today} required /></label><label>Preferred Time<input type="time" name="time" required /></label></div><div className="form-row"><label>Number of Guests<select name="guests" defaultValue="2" required><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6+">6+ guests</option></select></label><label>Special Requests<input type="text" name="requests" placeholder="Optional" /></label></div><button className="button button-primary form-submit" type="submit">Request a Reservation <Send size={15} /></button>{message && <div className="reservation-message" role="status"><Check size={17} /> {message}</div>}<p className="form-note">Your request is sent via WhatsApp. A reservation is confirmed only when the restaurant replies.</p></form>
-      </div>
-    </section>
-  );
-}
-
-function LocationSection() {
-  return (
-    <section className="location-section section-pad" id="contact">
-      <div className="container location-grid">
-        <div className="location-map"><iframe title="Telugu House location map" src={restaurant.mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
-        <div className="location-copy"><SectionHeading eyebrow="Find Us" title="Visit Telugu House" description="Bring your appetite. We will take care of the rest." /><div className="contact-list"><div className="contact-item"><span className="contact-icon"><MapPin size={18} /></span><div><strong>Address</strong><p>{restaurant.address}</p></div></div><div className="contact-item"><span className="contact-icon"><Phone size={18} /></span><div><strong>Phone</strong><a href={restaurant.phoneHref}>{restaurant.phone}</a></div></div><div className="contact-item"><span className="contact-icon"><Clock3 size={18} /></span><div><strong>Closing time</strong><p>11:00 PM</p></div></div></div><div className="facility-list"><span>Dine-in</span><span>Takeaway</span><span>No-contact delivery</span></div><div className="location-actions"><a className="button button-primary" href={restaurant.directions} target="_blank" rel="noreferrer">Get Directions <Navigation size={15} /></a><a className="button button-outline" href={restaurant.phoneHref}>Call Now <Phone size={15} /></a></div></div>
-      </div>
-    </section>
-  );
-}
-
-function FinalCTA({ onExplore }: { onExplore: () => void }) {
-  return (
-    <section className="final-cta"><div className="final-cta-image"><img src={photos.ambience} alt="Warm restaurant table ambience" loading="lazy" /></div><div className="final-cta-overlay" /><div className="container final-cta-content"><div className="eyebrow eyebrow-light"><span className="eyebrow-line" /> THE TELUGU HOUSE MOMENT</div><h2>Good Food.<br /><em>Great Company.</em><br />Beautiful Memories.</h2><p>Make your next dining experience special at Telugu House.</p><div className="final-cta-actions"><button className="button button-primary" onClick={onExplore}>Explore Menu <ArrowRight size={16} /></button><a className="button button-cream" href={restaurant.phoneHref}>Call Now <Phone size={15} /></a></div></div></section>
-  );
-}
-
-function Footer({ onNavigate }: { onNavigate: (id: string) => void }) {
-  return (
-    <footer className="site-footer"><div className="container footer-grid"><div className="footer-brand"><BrandLockup light /><p>Andhra-inspired flavours, warm hospitality and moments worth sharing.</p><div className="footer-tagline">Tradition on Every Plate.</div></div><div className="footer-links"><strong>Explore</strong><button onClick={() => onNavigate('about')}>About Us</button><button onClick={() => onNavigate('menu')}>Menu</button><button onClick={() => onNavigate('gallery')}>Gallery</button><button onClick={() => onNavigate('reviews')}>Reviews</button></div><div className="footer-contact"><strong>Visit Us</strong><p>{restaurant.address}</p><a href={restaurant.phoneHref}>{restaurant.phone}</a><span>Closing time: 11:00 PM</span><a className="footer-directions" href={restaurant.directions} target="_blank" rel="noreferrer">Google Maps directions <ExternalLink size={13} /></a></div></div><div className="container footer-bottom"><span>© 2026 Telugu House.</span><span>Kanuru · Vijayawada</span></div></footer>
-  );
-}
-
-function Lightbox({ index, onClose, onChange }: { index: number; onClose: () => void; onChange: (index: number) => void }) {
-  const item = galleryItems[index];
-  return <div className="lightbox" role="dialog" aria-modal="true" aria-label={item.label} onClick={onClose}><div className="lightbox-content" onClick={(event) => event.stopPropagation()}><button className="lightbox-close" onClick={onClose} aria-label="Close gallery"><X size={21} /></button><img src={item.image} alt={`Illustrative ${item.label} photography`} /><div className="lightbox-caption"><span>{item.label}</span><span>{String(index + 1).padStart(2, '0')} / {String(galleryItems.length).padStart(2, '0')}</span></div><button className="lightbox-prev" onClick={() => onChange((index - 1 + galleryItems.length) % galleryItems.length)} aria-label="Previous image">‹</button><button className="lightbox-next" onClick={() => onChange((index + 1) % galleryItems.length)} aria-label="Next image">›</button></div></div>;
 }
 
 export default App;
-

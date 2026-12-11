@@ -1,0 +1,502 @@
+﻿import PromoSlider from './components/PromoSlider';
+import { FormEvent, useEffect, useState } from 'react';
+import {
+  Accessibility, ArrowRight, CalendarCheck, Car, Clock3, Cookie, ExternalLink, Flame, Instagram,
+  Leaf, MapPin, Menu as MenuIcon, PartyPopper, Phone, Snowflake, Truck, Users, Utensils, X,
+} from 'lucide-react';
+
+const R = {
+  telugu: '\u0C24\u0C46\u0C32\u0C41\u0C17\u0C41 \u0C39\u0C4C\u0C38\u0C4D',
+  phone: '+91 99514 73333',
+  tel: 'tel:+919951473333',
+  wa: '919951473333',
+  address: 'Door No. 8-4/1, Kamayyathopu Centre, MG Road (Bandar Road), Near Megha Gas Station & Opp. Sonovision, Kanuru, Vijayawada, Andhra Pradesh \u2013 520007',
+  maps: 'https://www.google.com/maps/search/?api=1&query=Telugu+House+Kanuru+Vijayawada',
+  embed: 'https://www.google.com/maps?q=Telugu+House+Kanuru+Vijayawada&output=embed',
+  insta: 'https://instagram.com/teluguhouse_',
+};
+const waLink = (t: string) => `https://wa.me/${R.wa}?text=${encodeURIComponent(t)}`;
+
+type Page = 'home' | 'menu' | 'banquets' | 'contact';
+const pages: { id: Page; label: string; title: string }[] = [
+  { id: 'home', label: 'Home', title: 'Telugu House | Authentic Andhra Dining, Sweets & Banquets, Kanuru, Vijayawada' },
+  { id: 'menu', label: 'Menu', title: 'Menu | Telugu House, Vijayawada' },
+  { id: 'banquets', label: 'Banquets', title: 'Banquet Hall & Events | Telugu House, Vijayawada' },
+  { id: 'contact', label: 'Contact', title: 'Contact & Reservations | Telugu House, Vijayawada' },
+];
+const readPage = (): Page => {
+  const h = window.location.hash.replace('#/', '').replace('#', '');
+  return (['menu', 'banquets', 'contact'] as string[]).includes(h) ? (h as Page) : 'home';
+};
+
+const categories = [
+  { id: 'thalis', title: 'Traditional Thalis', kicker: 'Telugu Bhojanam', icon: Leaf, image: '/images/thali.jpg',
+    blurb: 'Authentic banana-leaf Telugu Bhojanam featuring classic curries, pappu, pachadi, podis and ghee.',
+    items: ['Telugu Bhojanam on banana leaf', 'Classic Andhra curries', 'Pappu', 'Pachadi', 'Podis', 'Ghee'] },
+  { id: 'biryanis', title: 'Signature Biryanis & Pulaos', kicker: 'Regional favourites', icon: Flame, image: '/images/biryani.jpg',
+    blurb: 'Signature regional biryanis and pulaos from the Andhra kitchen.',
+    items: ['Ulavacharu Chicken Biryani', 'Ulavacharu Vankaya (Brinjal) Biryani', 'Pachi Mirchi Kodi Pulao', 'Chicken Ghee Roast Biryani', 'Prawns Fry Biryani', 'Nalli Gosht Biryani', 'Shahjahan Biryani'] },
+  { id: 'starters', title: 'Andhra Starters & Curries', kicker: 'Bold and spicy', icon: Utensils, image: '/images/starters.jpg',
+    blurb: 'Fiery, flavourful starters and curries in the Andhra tradition.',
+    items: ['Gongura Prawns', 'Gongura Chicken', 'Telangana Kodi Wings', 'Kottimeera Kodi', 'Boondi Prawns', 'Apollo Fish', 'Vanilla Chicken'] },
+  { id: 'sweets', title: 'Desserts & Sweet Mantra', kicker: 'Traditional sweets', icon: Cookie, image: '/images/sweets.jpg',
+    blurb: 'Sweet Mantra is our exclusive traditional sweet and home-foods counter.',
+    items: ['Ghee Ariselu', 'Venna Undalu', 'Bellam Gavvalu', 'Apricot Delight'] },
+];
+
+const features = [
+  { icon: Leaf, title: 'Banana-Leaf Meals', text: 'Traditional Telugu Bhojanam' },
+  { icon: Flame, title: 'Signature Biryanis', text: 'Ulavacharu to Nalli Gosht' },
+  { icon: Cookie, title: 'Sweet Mantra', text: 'Traditional sweets counter' },
+  { icon: PartyPopper, title: 'Banquet Hall', text: 'Up to 120 seated guests' },
+  { icon: Car, title: 'Free Parking', text: 'On-site and street' },
+];
+const facilities = [
+  { icon: Car, text: 'Free on-site & street parking' },
+  { icon: Accessibility, text: 'Wheelchair accessible' },
+  { icon: Snowflake, text: 'Air-conditioned dining & banquet hall' },
+  { icon: Truck, text: 'Takeaway & online delivery' },
+];
+const partners = [
+  { name: 'Swiggy', note: 'Online food delivery', href: 'https://www.swiggy.com', icon: Truck },
+  { name: 'Zomato', note: 'Delivery & table reservations', href: 'https://www.zomato.com', icon: Truck },
+  { name: 'EazyDiner', note: 'Table reservations & dining offers', href: 'https://www.eazydiner.com', icon: CalendarCheck },
+  { name: 'District', note: 'Table reservations & dining offers', href: 'https://www.district.in', icon: CalendarCheck },
+  { name: 'Instagram', note: '@teluguhouse_', href: R.insta, icon: Instagram },
+];
+const gallery = [
+  { src: '/images/gallery-1.jpg', alt: 'Banana-leaf Telugu Bhojanam' },
+  { src: '/images/gallery-2.jpg', alt: 'Signature biryani' },
+  { src: '/images/gallery-3.jpg', alt: 'Andhra starters' },
+  { src: '/images/gallery-4.jpg', alt: 'Sweet Mantra sweets' },
+  { src: '/images/gallery-5.jpg', alt: 'Dining hall' },
+  { src: '/images/gallery-6.jpg', alt: 'Banquet hall' },
+];
+
+const navItems = [
+  { label: 'Home', id: 'top' },
+  { label: 'Menu', id: 'menu' },
+  { label: 'Banquets', id: 'banquets' },
+  { label: 'About', id: 'about' },
+  { label: 'Gallery', id: 'gallery' },
+  { label: 'Contact', id: 'contact' },
+];
+
+function App() {
+  const [page, setPage] = useState<Page>(readPage);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [section, setSection] = useState('top');
+
+  useEffect(() => {
+    const on = () => { setPage(readPage()); setOpen(false); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+  useEffect(() => { document.title = pages.find((p) => p.id === page)?.title ?? ''; }, [page]);
+  useEffect(() => {
+    if (page !== 'home') return;
+    const ids = ['menu', 'banquets', 'about', 'gallery', 'contact'];
+    const on = () => {
+      let cur = 'top';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 160) cur = id;
+      }
+      setSection(cur);
+    };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, [page]);
+  const goSection = (id: string) => {
+    setOpen(false);
+    const run = () => {
+      if (id === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+      else document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    };
+    if (readPage() !== 'home') { window.location.hash = '#/'; setTimeout(run, 150); } else run();
+  };
+
+  return (
+    <div className="site">
+      <Splash />
+      <Header page={page} open={open} scrolled={scrolled} onToggle={() => setOpen(!open)} current={page === 'home' ? section : page} onNav={goSection} />
+      <main>
+        {page === 'home' && <HomePage />}
+        {page === 'menu' && <MenuPage />}
+        {page === 'banquets' && <BanquetPage />}
+        {page === 'contact' && <ContactPage />}
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function Header({ open, scrolled, onToggle, current, onNav }: { page: Page; open: boolean; scrolled: boolean; onToggle: () => void; current: string; onNav: (id: string) => void }) {
+  return (
+    <header className={`header ${scrolled ? 'header-scrolled' : ''}`}>
+      <div className="wrap header-inner">
+        <a href="#/" className="brand" aria-label="Telugu House home">
+          <img src="/logo.png" alt="" className="brand-logo" />
+          <span className="brand-type"><strong>TELUGU HOUSE</strong><span lang="te">{R.telugu}</span></span>
+        </a>
+        <nav className={'nav' + (open ? ' nav-open' : '')} aria-label="Primary">
+          {navItems.map((n) => (
+            <a key={n.id} href={n.id === 'top' ? '#/' : '#/' + n.id} onClick={(e) => { e.preventDefault(); onNav(n.id); }} className={current === n.id ? 'active' : ''} aria-current={current === n.id ? 'true' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+        <div className="header-actions">
+          <a className="btn btn-gold btn-sm header-cta" href="#/contact">Reserve a Table</a>
+          <button className="menu-toggle" onClick={onToggle} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
+            {open ? <X size={22} /> : <MenuIcon size={22} />}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function Title({ eyebrow, title, text, center = false }: { eyebrow: string; title: string; text?: string; center?: boolean }) {
+  return (
+    <div className={`title ${center ? 'title-center' : ''}`}>
+      <div className="eyebrow">{eyebrow}</div>
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </div>
+  );
+}
+
+function HomePage() {
+  return (
+    <>
+      <section className="hero" id="top">
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            
+            <h1>Telugu <em>House</em></h1>
+            <p className="hero-tagline">is a restaurant, sweet shop (Sweet Mantra), and banquet venue in Kanuru, Vijayawada</p>
+            <p className="lede">Celebrating the rich culinary heritage of Andhra Pradesh with traditional banana-leaf meals, signature regional biryanis, artisanal sweets and grand celebrations.</p>
+            <div className="actions">
+              <a className="btn btn-gold" href="#/menu">Explore Menu <ArrowRight size={16} /></a>
+              <a className="btn btn-ghost" href="#/banquets">Book a Banquet</a>
+            </div>
+            <ul className="hero-facts">
+              <li><Clock3 size={16} /> Open daily until 11:00 PM</li>
+              <li><Car size={16} /> Free parking</li>
+              <li><Snowflake size={16} /> Air-conditioned</li>
+            </ul>
+          </div>
+          <div className="hero-promo"><PromoSlider /></div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="section-top" id="menu">
+            <Title eyebrow="From Our Kitchen" title="Our Signature Offerings" />
+            <a className="link-arrow" href="#/menu">View full menu <ArrowRight size={16} /></a>
+          </div>
+          <div className="pick-grid">
+            {categories.map((c) => (
+              <a className="pick-card" href="#/menu" key={c.id}>
+                <img src={c.image} alt={c.title} loading="lazy" />
+                <div className="pick-copy"><span>{c.kicker}</span><h3>{c.title}</h3></div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-tight" id="banquets">
+        <div className="wrap">
+          <div className="banner">
+            <img src="/images/banquet.jpg" alt="Telugu House banquet hall" loading="lazy" />
+            <div className="banner-overlay" />
+            <div className="banner-copy">
+              <div className="eyebrow">Banquet Hall &amp; Private Events</div>
+              <h2>Grand celebrations, <em>served the Telugu way.</em></h2>
+              <p>Weddings, receptions, birthdays, family gatherings and corporate events in an air-conditioned hall with in-house veg and non-veg catering.</p>
+              <div className="banner-stats"><div><strong>120</strong><span>Seated guests</span></div><div><strong>500</strong><span>Floating guests</span></div></div>
+              <div className="actions"><a className="btn btn-gold" href="#/banquets">Plan Your Event <ArrowRight size={16} /></a><a className="btn btn-ghost" href={R.tel}><Phone size={15} /> Call Now</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap about" id="about">
+          <div className="about-art"><img src="/images/interior.jpg" alt="Telugu House dining interior" loading="lazy" /></div>
+          <div>
+            <Title eyebrow="Our Story" title="A taste of Andhra tradition" text="Telugu House brings together the flavours of Andhra Pradesh under one roof: banana-leaf thalis, regional biryanis, fiery starters, and Sweet Mantra, our traditional sweet and home-foods counter." />
+            <ul className="check-list">
+              {facilities.map(({ icon: Icon, text }) => <li key={text}><Icon size={18} /> {text}</li>)}
+            </ul>
+            <a className="btn btn-ghost" href="#/contact">Visit Us <ArrowRight size={16} /></a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section alt">
+        <div className="wrap">
+          <div id="gallery"><Title eyebrow="Gallery" title="A feast for the eyes" center /></div>
+          <div className="gallery-grid">
+            {gallery.map((g, i) => <figure className={`gallery-item g${i + 1}`} key={g.src}><img src={g.src} alt={g.alt} loading="lazy" /></figure>)}
+          </div>
+        </div>
+      </section>
+
+      <Partners /><ContactBlock />
+    </>
+  );
+}
+
+function FeatureStrip() {
+  return (
+    <div className="features">
+      {features.map(({ icon: Icon, title, text }) => (
+        <div className="feature" key={title}><Icon size={26} strokeWidth={1.5} /><div><strong>{title}</strong><span>{text}</span></div></div>
+      ))}
+    </div>
+  );
+}
+
+function Partners() {
+  return (
+    <section className="section">
+      <div className="wrap">
+        <Title eyebrow="Order & Reserve" title="Your table, your way" text="Reserve a table, order delivery, or follow us for updates." center />
+        <div className="partner-grid">
+          {partners.map(({ name, note, href, icon: Icon }) => (
+            <a className="partner" href={href} target="_blank" rel="noreferrer" key={name}>
+              <Icon size={22} strokeWidth={1.5} /><strong>{name}</strong><span>{note}</span><ExternalLink size={14} className="partner-ext" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MenuPage() {
+  const [active, setActive] = useState(categories[0].id);
+  const cat = categories.find((c) => c.id === active) ?? categories[0];
+  return (
+    <>
+      <PageHero eyebrow="The Menu" title="Flavours of Andhra" text="Traditional thalis, signature biryanis, Andhra starters and Sweet Mantra sweets." />
+      <div className="wrap"><FeatureStrip /></div>
+      <section className="section">
+        <div className="wrap">
+          <div className="tabs" role="group" aria-label="Menu categories">
+            {categories.map((c) => <button key={c.id} className={active === c.id ? 'active' : ''} aria-pressed={active === c.id} onClick={() => setActive(c.id)}>{c.title}</button>)}
+          </div>
+          <div className="menu-panel">
+            <div className="menu-art"><img src={cat.image} alt={cat.title} /></div>
+            <div>
+              <div className="eyebrow">{cat.kicker}</div>
+              <h2 className="menu-title">{cat.title}</h2>
+              <p className="menu-blurb">{cat.blurb}</p>
+              <ul className="menu-list">{cat.items.map((it) => <li key={it}>{it}</li>)}</ul>
+              <p className="menu-note">Dishes are subject to availability. Call us to enquire.</p>
+              <div className="actions"><a className="btn btn-gold" href={R.tel}><Phone size={15} /> Call to Enquire</a><a className="btn btn-ghost" href="#/contact">Reserve a Table</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <Partners />
+    </>
+  );
+}
+
+function BanquetPage() {
+  const amenities = [
+    'Air-conditioned banquet hall',
+    '1 complimentary air-conditioned changing / bridal room',
+    'Exclusive in-house veg and non-veg catering',
+    'Outside decorators permitted',
+    'In-house sound and music guidelines apply; outside DJs restricted',
+    'Outside food and alcohol not permitted',
+  ];
+  const events = ['Weddings', 'Receptions', 'Birthdays', 'Family gatherings', 'Corporate events'];
+  return (
+    <>
+      <PageHero eyebrow="Banquet Hall & Private Events" title="Celebrate under one roof" text="An air-conditioned banquet hall for weddings, receptions, birthdays, family gatherings and corporate events." image="/images/banquet.jpg" />
+      <section className="section">
+        <div className="wrap">
+          <div className="stat-row">
+            <div><strong>120</strong><span>Seated guests</span></div>
+            <div><strong>500</strong><span>Floating guests</span></div>
+            <div><strong>1</strong><span>Complimentary bridal room</span></div>
+          </div>
+          <div className="two-col">
+            <div>
+              <Title eyebrow="Ideal for" title="Every occasion" />
+              <ul className="chip-list">{events.map((e) => <li key={e}>{e}</li>)}</ul>
+            </div>
+            <div>
+              <Title eyebrow="Amenities & Policies" title="What to expect" />
+              <ul className="check-list">{amenities.map((a) => <li key={a}><Users size={18} /> {a}</li>)}</ul>
+            </div>
+          </div>
+          <div className="cta-card">
+            <div><h3>Book your date</h3><p>Call us directly. A 50% advance is required to block your dates.</p></div>
+            <div className="actions">
+              <a className="btn btn-gold" href={R.tel}><Phone size={15} /> {R.phone}</a>
+              <a className="btn btn-ghost" href={waLink('Hello Telugu House, I would like to enquire about the banquet hall.')} target="_blank" rel="noreferrer">WhatsApp Enquiry</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function ContactPage() {
+  const [message, setMessage] = useState('');
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const d = new FormData(form);
+    const text = `Hello Telugu House, I'd like to reserve a table.
+Name: ${d.get('name')}
+Phone: ${d.get('phone')}
+Date: ${d.get('date')}
+Time: ${d.get('time')}
+Guests: ${d.get('guests')}
+Requests: ${d.get('requests') || 'None'}`;
+    window.open(waLink(text), '_blank', 'noopener');
+    setMessage('WhatsApp is opening. Send the message to complete your request.');
+    form.reset();
+  };
+  return (
+    <>
+      <PageHero eyebrow="Visit & Reserve" title="We'd love to host you" text="Find us in Kanuru, call ahead, or send a reservation request on WhatsApp." />
+      <section className="section">
+        <div className="wrap two-col">
+          <div className="info-list">
+            <div className="info"><MapPin size={20} /><div><strong>Address</strong><p>{R.address}</p></div></div>
+            <div className="info"><Phone size={20} /><div><strong>Phone</strong><a href={R.tel}>{R.phone}</a></div></div>
+            <div className="info"><Clock3 size={20} /><div><strong>Timings</strong><p>Daily, 9:00 AM &ndash; 11:00 PM<br />Main dining: 12:00 PM &ndash; 11:00 PM</p></div></div>
+            <ul className="chip-list">{facilities.map((f) => <li key={f.text}>{f.text}</li>)}</ul>
+            <div className="actions"><a className="btn btn-gold" href={R.maps} target="_blank" rel="noreferrer">Get Directions <ArrowRight size={16} /></a><a className="btn btn-ghost" href={R.tel}><Phone size={15} /> Call Now</a></div>
+          </div>
+          <div className="map"><iframe title="Telugu House location map" src={R.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
+        </div>
+      </section>
+      <section className="section alt">
+        <div className="wrap form-wrap">
+          <Title eyebrow="Table Reservation" title="Request a table" text="Your request is sent via WhatsApp. A reservation is confirmed only when the restaurant replies." />
+          <form className="form" onSubmit={submit} noValidate>
+            <div className="form-row">
+              <label>Full Name<input type="text" name="name" placeholder="Your name" required /></label>
+              <label>Phone Number<input type="tel" name="phone" placeholder="+91" pattern="\+?[0-9 \-]{10,15}" required /></label>
+            </div>
+            <div className="form-row">
+              <label>Date<input type="date" name="date" min={today} required /></label>
+              <label>Time<input type="time" name="time" required /></label>
+            </div>
+            <div className="form-row">
+              <label>Guests<select name="guests" defaultValue="2"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></label>
+              <label>Special Requests<input type="text" name="requests" placeholder="Optional" /></label>
+            </div>
+            <button className="btn btn-gold form-submit" type="submit">Send on WhatsApp</button>
+            {message && <div className="form-message" role="status">{message}</div>}
+          </form>
+        </div>
+      </section>
+      <Partners />
+    </>
+  );
+}
+
+function PageHero({ eyebrow, title, text, image }: { eyebrow: string; title: string; text: string; image?: string }) {
+  return (
+    <section className="page-hero">
+      {image && <img src={image} alt="" />}
+      <div className="page-hero-overlay" />
+      <div className="wrap page-hero-copy">
+        <div className="eyebrow">{eyebrow}</div>
+        <h1>{title}</h1>
+        <p>{text}</p>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="wrap footer-grid">
+        <div>
+          <a href="#/" className="brand"><img src="/logo.png" alt="" className="brand-logo" /><span className="brand-type"><strong>TELUGU HOUSE</strong><span lang="te">{R.telugu}</span></span></a>
+          <p className="footer-text">Celebrating the rich culinary heritage of Andhra Pradesh.</p>
+          <a className="social" href={R.insta} target="_blank" rel="noreferrer"><Instagram size={16} /> @teluguhouse_</a>
+        </div>
+        <div className="footer-links"><strong>Explore</strong>{pages.map((p) => <a key={p.id} href={p.id === 'home' ? '#/' : `#/${p.id}`}>{p.label}</a>)}</div>
+        <div className="footer-links"><strong>Visit Us</strong><p>{R.address}</p><a href={R.tel}>{R.phone}</a><span>Daily 9:00 AM &ndash; 11:00 PM</span></div>
+      </div>
+      <div className="wrap footer-bottom"><span>&copy; 2026 Telugu House. All rights reserved.</span><span>Kanuru &middot; Vijayawada</span></div>
+    </footer>
+  );
+}
+
+function ContactBlock() {
+  return (
+    <section className="section alt" id="contact">
+      <div className="wrap two-col">
+        <div className="info-list">
+          <Title eyebrow="Visit & Reserve" title="Find Telugu House" />
+          <div className="info"><MapPin size={20} /><div><strong>Address</strong><p>{R.address}</p></div></div>
+          <div className="info"><Phone size={20} /><div><strong>Phone</strong><a href={R.tel}>{R.phone}</a></div></div>
+          <div className="info"><Clock3 size={20} /><div><strong>Timings</strong><p>Daily, 9:00 AM &ndash; 11:00 PM<br />Main dining: 12:00 PM &ndash; 11:00 PM</p></div></div>
+          <ul className="chip-list">{facilities.map((f) => <li key={f.text}>{f.text}</li>)}</ul>
+          <div className="actions">
+            <a className="btn btn-gold" href="#/contact">Reserve a Table <ArrowRight size={16} /></a>
+            <a className="btn btn-ghost" href={R.maps} target="_blank" rel="noreferrer">Get Directions</a>
+          </div>
+        </div>
+        <div className="map"><iframe title="Telugu House location map" src={R.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
+      </div>
+    </section>
+  );
+}
+
+function Splash() {
+  const [phase, setPhase] = useState<'show' | 'hide' | 'done'>(() => {
+    try { return sessionStorage.getItem('th-splash') ? 'done' : 'show'; } catch { return 'show'; }
+  });
+  useEffect(() => {
+    if (phase === 'done') return;
+    document.body.style.overflow = 'hidden';
+    const t1 = setTimeout(() => setPhase('hide'), 3300);
+    const t2 = setTimeout(() => {
+      setPhase('done');
+      document.body.style.overflow = '';
+      try { sessionStorage.setItem('th-splash', '1'); } catch { /* ignore */ }
+    }, 4000);
+    return () => { clearTimeout(t1); clearTimeout(t2); document.body.style.overflow = ''; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  if (phase === 'done') return null;
+  return (
+    <div className={'splash' + (phase === 'hide' ? ' splash-hide' : '')} aria-hidden="true" onClick={() => setPhase('hide')}>
+      <div className="splash-logo-wrap">
+        <span className="splash-ring" />
+        <span className="splash-ring splash-ring-2" />
+        <img src="/logo.png" alt="" className="splash-logo" />
+      </div>
+      <strong className="splash-name">TELUGU HOUSE</strong>
+      <span className="splash-telugu" lang="te">{R.telugu}</span>
+      <span className="splash-line" />
+    </div>
+  );
+}
+
+export default App;
