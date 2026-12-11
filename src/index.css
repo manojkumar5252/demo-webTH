@@ -831,3 +831,102 @@ section#gallery { scroll-margin-top: calc(var(--hh) - 8px) !important; padding-t
   height: 74px !important;
   max-width: none !important;
 }
+
+/* ===== mobile: stack columns on every page ===== */
+html, body { overflow-x: hidden; }
+img, video, iframe { max-width: 100%; }
+
+@media (max-width: 860px) {
+  .wrap { padding-left: 20px !important; padding-right: 20px !important; }
+
+  /* contact, banquets, about: two columns become one */
+  .two-col { display: grid !important; grid-template-columns: 1fr !important; gap: 28px !important; }
+  .info-list, .two-col > div { min-width: 0; }
+  #contact .map { width: 100% !important; height: 320px !important; margin: 0 !important; }
+
+  /* banquets numbers and call-to-action card */
+  .stat-row { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+  .cta-card { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 16px !important; }
+
+  /* footer */
+  .footer-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 28px !important; }
+  .footer-bottom { flex-direction: column; gap: 6px; text-align: left; }
+
+  /* buttons fill the width so they are easy to tap */
+  .actions { flex-wrap: wrap; gap: 10px; }
+  .actions .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
+
+  /* long chip and check lists wrap neatly */
+  .chip-list { flex-wrap: wrap; }
+  .check-list li { align-items: flex-start; }
+}
+
+/* ===== mobile v2: force one column, beat older rules ===== */
+@media (max-width: 860px) {
+  html body .hero-grid,
+  html body .menu-panel,
+  html body .about,
+  html body .wrap.about,
+  html body .two-col,
+  html body .form-wrap {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 28px !important;
+    align-items: start !important;
+  }
+  html body .hero-grid > *,
+  html body .menu-panel > *,
+  html body .about > *,
+  html body .two-col > *,
+  html body .form-wrap > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* menu page */
+  html body .menu-bar {
+    display: flex !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 24px !important;
+  }
+  html body .menu-bar::-webkit-scrollbar { display: none; }
+  html body .menu-bar button { flex: 0 0 auto !important; min-width: 190px; }
+  html body .menu-list { columns: 1 !important; grid-template-columns: 1fr !important; }
+  html body .menu-title { font-size: 2rem; }
+
+  /* hero text and cards use the full width */
+  html body .hero-grid p { max-width: 100% !important; }
+  html body .hero-badge { left: 12px !important; }
+
+  /* pick cards, partners and features stack neatly */
+  html body .pick-grid { grid-template-columns: 1fr !important; }
+  html body .partner-grid { grid-template-columns: 1fr 1fr !important; }
+  html body .features { grid-template-columns: 1fr 1fr !important; }
+}
+
+/* ===== mobile v3: home page hero, promo card and banquet banner ===== */
+@media (max-width: 860px) {
+  html body .hero-copy,
+  html body .hero-promo {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  html body .hero-copy > * { max-width: 100% !important; }
+  html body .hero-tagline,
+  html body .lede { max-width: 100% !important; width: 100% !important; }
+  html body .hero-promo > * { width: 100% !important; max-width: 100% !important; }
+  html body .hero-promo img { width: 100%; height: auto; object-fit: cover; }
+
+  html body .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 0; }
+  html body .hero h1 { font-size: clamp(2.6rem, 13vw, 3.6rem); }
+
+  /* banquet banner on the home page */
+  html body .banner-copy { padding: 28px 20px !important; max-width: 100% !important; }
+  html body .banner-stats { display: flex; flex-wrap: wrap; gap: 20px; }
+}
